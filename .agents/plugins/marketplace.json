@@ -1,0 +1,10 @@
+{
+  "name":"abroad-document-writer",
+  "interface":{"displayName":"Abroad Document Writer"},
+  "plugins":[{
+    "name":"abroad-document-writer",
+    "source":{"source":"local","path":"./"},
+    "policy":{"installation":"AVAILABLE","authentication":"ON_INSTALL"},
+    "category":"Productivity"
+  }]
+}

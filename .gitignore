@@ -1,0 +1,19 @@
+.firecrawl/
+Cases/
+*.docx
+.DS_Store
+__pycache__/
+
+.preview/
+!Example/*.docx
+!Guide/Student questionnaire.docx
+Clients/
+.env
+.env.*
+*.pem
+*.key
+*.pdf
+*.xlsx
+*.zip
+.venv/
+.ruff_cache/

@@ -1,0 +1,173 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["python-docx==1.2.0","pypdfium2>=4.30,<6","Pillow>=11,<14"]
+# ///
+import json, unittest, io, tempfile, contextlib
+from pathlib import Path
+from zipfile import ZipFile
+import shutil
+import desk
+from tools.read_files import extract
+from PIL import Image
+
+
+class TestDesk(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(contextlib.redirect_stdout(io.StringIO()))
+        self.f = Path(self.enterContext(tempfile.TemporaryDirectory())) / "TEST"
+        desk.new(self.f, "gs")
+        self.record = self.f / "input" / "note.txt"
+        self.record.write_text("Local private note.")
+        self.c = json.loads((self.f / "case.json").read_text())
+        self.c.update(brief="Test only", extra_gs=False, assistance="editing permitted")
+        self.c["checks"] = {k: True for k in desk.CHECKS}
+        self.c["sources"] = {
+            "R": dict(
+                type="record",
+                where="input/note.txt#1",
+                fact="SECRET 12,000 and 3,000",
+                checked=True,
+            ),
+            "P": dict(
+                type="public",
+                where="https://example.org/course",
+                fact="The course is available.",
+                checked=True,
+                date="2025-01-01",
+            ),
+        }
+        self.parts = self.c["documents"][0]["parts"]
+        for i, p in enumerate(self.parts):
+            p.update(answer="Sample words " + chr(65 + i), sources=["R", "P"])
+        desk.read(self.f)
+
+    def run_review(self, token=None):
+        (self.f / "case.json").write_text(json.dumps(self.c))
+        return desk.review(self.f, token)
+
+    def blocked(self, reason):
+        with self.assertRaises(SystemExit):
+            self.run_review()
+        self.assertIn(reason, (self.f / "QA.txt").read_text())
+
+    def test_filing(self):
+        self.c["documents"].append(
+            dict(kind="sop", title="Statement", parts=self.parts[:1])
+        )
+        paths = desk.homes(self.f, self.c, "Test Person")
+        self.assertEqual(paths["gs"].parent.name, "GS AU")
+        self.assertEqual(
+            (paths["sop"] / "Inputs" / "note.txt").read_text(), self.record.read_text()
+        )
+        rev = self.run_review()
+        check = paths["gs"] / "Plagiarism and AI Check"
+        report = check / "Reports" / rev / "returned.pdf"
+        report.write_bytes(b"unchanged")
+        self.assertTrue((check / "To upload" / rev / "1-gs.docx").is_file())
+        self.assertFalse(any((paths["gs"] / "Output").iterdir()))
+        self.run_review(rev)
+        self.assertEqual(report.read_bytes(), b"unchanged")
+        self.assertEqual(
+            [x.name for x in (paths["sop"] / "Output" / rev).iterdir()], ["2-sop.docx"]
+        )
+        self.assertTrue((paths["gs"] / "Output" / rev / "1-gs.docx").exists())
+        self.assertFalse(any("returned" in n for n, _ in desk.inputs(self.f)))
+
+    def test_same_name(self):
+        for case in ["A1", "A2"]:
+            desk.new(self.f.parent / case, "sop", "UK", client="Test Person")
+        parent = self.f.parent / "Clients" / "SOP UK"
+        self.assertNotEqual(
+            (parent / "Test Person" / "Inputs").resolve(),
+            (parent / "Test Person (A2)" / "Inputs").resolve(),
+        )
+        with self.assertRaises(ValueError):
+            desk.new(self.f.parent / "A3", "sop", "UK", client="../wrong")
+
+    def test_length(self):
+        self.parts[0].update(max_words=200, answer="word " * 149 + "\nmore words")
+        self.blocked("got 151")
+        self.parts[0]["answer"] = "word " * 150
+        self.run_review()
+
+    def test_source(self):
+        self.parts[0]["answer"] = "I earned NPR 99,000."
+        self.blocked("numbers absent")
+        self.parts[0]["answer"] = "I earned NPR ***."
+        self.blocked("unfinished")
+        self.c["sources"]["R"]["checked"] = False
+        self.blocked("verify R")
+
+    def test_question(self):
+        self.c["extra_gs"] = True
+        self.blocked("conditional question")
+        self.parts.append(
+            dict(
+                heading="Additional field", answer="My previous studies.", sources=["R"]
+            )
+        )
+        self.run_review()
+
+    def test_arithmetic(self):
+        self.c["sums"] = [
+            dict(label="NPR", items=[["R", 12000], ["R", 3000]], total=16000)
+        ]
+        self.blocked("recalculates to 15000")
+        self.c["sums"][0]["total"] = 15000
+        self.run_review()
+
+    def test_release(self):
+        rev = self.run_review()
+        self.run_review(rev)
+        directory = self.f / "delivery" / rev
+        with ZipFile(directory / "Supporting links.docx") as z:
+            text = z.read("word/document.xml")
+            self.assertEqual(text.count(b"https://example.org/course"), 1)
+            self.assertNotIn(b"SECRET", text)
+        self.assertEqual(len(list(directory.glob("*.txt"))), 4)
+        with self.assertRaises(FileExistsError):
+            self.run_review(rev)
+
+    def test_changes(self):
+        rev = self.run_review()
+        self.parts[0]["answer"] = "Updated answer"
+        with self.assertRaises(ValueError):
+            self.run_review(rev)
+        self.record.write_text("Changed")
+        self.blocked("Input changed")
+        desk.read(self.f)
+        updated = json.loads((self.f / "case.json").read_text())
+        self.assertFalse(any(updated["checks"].values()))
+        self.assertFalse(updated["sources"]["R"]["checked"])
+
+    def test_custom(self):
+        self.c["documents"][0].update(kind="form", max_chars=20)
+        self.parts[1]["min_chars"] = 350
+        self.blocked("min_chars")
+        self.blocked("max_chars")
+
+    def test_formats(self):
+        doc = desk.Document()
+        doc.add_table(1, 1).cell(0, 0).text = "A test table"
+        path = self.f / "table.docx"
+        doc.save(path)
+        self.assertIn("A test table", [t for _, t in extract(path)])
+        img = Image.new("RGB", (400, 300), "white")
+        img.save(self.f / "test.png")
+        img.save(self.f / "test.pdf")
+        for ext in ["png", "pdf"]:
+            self.assertIn("OCR", list(extract(self.f / ("test." + ext)))[0][1])
+
+    def test_demo(self):
+        demo = self.f.parent / "DEMO"
+        (demo / "input").mkdir(parents=True)
+        shutil.copy(desk.BASE / "Example" / "case.json", demo)
+        shutil.copy(desk.BASE / "Example" / "interview.txt", demo / "input")
+        desk.read(demo)
+        rev = desk.review(demo)
+        with self.assertRaises(ValueError):
+            desk.review(demo, rev)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

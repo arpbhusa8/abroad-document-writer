@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nep.sop · Writing workflow</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+KR:wght@400;500;600&family=Noto+Serif+KR:wght@400&family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@400&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f4f7fb;   /* white-smoke */
+      --color-ink:     #1a2744;   /* jet-black */
+      --color-muted:   #3d4f72;   /* blue-slate */
+      --color-accent:  #1b4f9c;   /* burnt-tangerine */
+      --font-sans:     'Geist', system-ui, sans-serif;
+      --font-serif:    'Instrument Serif', 'Noto Serif', 'Noto Serif KR', serif;
+      --font-mono:     'Geist Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+    }
+
+    .frame { max-width: 1320px; min-width: 0; width: 100%; }
+    /* The SVG holds its readable width (min-width == the viewBox width, so the
+       type ramp is never silently scaled down). This wrapper lets a narrow
+       screen scroll the diagram instead of the whole page. */
+    .diagram-container { width: 100%; overflow-x: auto; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-sans);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    svg { width: 100%; min-width: 1280px; display: block; }
+    /* Paper has no scrollbar, so the local scroller would clip instead of
+       scroll. Let the diagram scale down to the sheet: smaller but whole
+       beats sharp but cut off. Must come after the svg rule above - a media
+       query adds no specificity, so a later plain rule would win. */
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  
+    .diagram-container {border:1px solid #b7c3d4;border-radius:8px}
+    svg text {font-family:var(--font-sans);fill:#1a2744;text-anchor:middle;font-weight:600;font-size:16px}
+    .tag,.body,.key,.edge {font-family:var(--font-mono);font-size:12px;font-weight:400;fill:#3d4f72}
+    .tag {font-size:11px;letter-spacing:1.2px}
+    .edge {letter-spacing:0.8px}
+    .wire {fill:none;stroke:#3d4f72;stroke-width:2;marker-end:url(#arrow)}
+    .back {stroke-dasharray:5 4}
+    .box {fill:#f4f7fb;stroke:#3d4f72;stroke-width:1.6}
+    #check .box {fill:#e8eef5;stroke:#1b4f9c;stroke-width:2.5}
+    .key {text-anchor:start}
+    .note {margin:1rem 0;color:#3d4f72;font-size:.94rem;line-height:1.55}
+    @media(max-width:680px){body {padding:12px} h1{font-size:1.5rem}}
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Nep.sop   /   Case workflow</p>
+    <h1>From student records to a reviewed document pack</h1>
+
+    <!-- Replace workflow with a unique slug for this diagram before export. -->
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="workflow-title workflow-desc">
+        <title id="workflow-title">From student records to a reviewed document pack</title>
+        <desc id="workflow-desc">The desk selects skills by destination and document, checks linked facts and returns unresolved claims for correction before approval and release.</desc>
+
+<defs>
+  <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#3d4f72"/></marker>
+  <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.85" fill="#b7c3d4"/></pattern>
+</defs>
+<rect width="100%" height="100%" fill="#f4f7fb"/>
+<rect width="100%" height="100%" fill="url(#dots)" opacity=".48"/>
+<g id="paths">
+<path id="a" d="M 368 120 H 484" class="wire"/>
+<path id="b" d="M 796 120 H 912" class="wire"/>
+<path id="c" d="M 1060 180 V 280" class="wire"/>
+<path id="d" d="M 912 340 H 788" class="wire"/>
+<path id="e" d="M 492 340 H 368" class="wire back"/>
+<path id="f" d="M 220 280 V 180" class="wire back"/>
+<path id="g" d="M 640 424 V 504" class="wire"/>
+<path id="h" d="M 796 556 H 912" class="wire"/>
+</g>
+<rect x="400" y="308" width="60" height="24" fill="#f4f7fb"/>
+<text class="edge" x="430" y="324">NO</text>
+<rect x="648" y="452" width="48" height="24" fill="#f4f7fb"/>
+<text class="edge" x="672" y="468">YES</text>
+<rect x="228" y="216" width="88" height="24" fill="#f4f7fb"/>
+<text class="edge" x="272" y="232">RECHECK</text>
+<g id="start" class="node">
+ <rect class="box" x="72" y="60" width="296" height="120" rx="20"/>
+ <text class="tag" x="220" y="92">01   /   INTAKE</text>
+ <text x="220" y="116">Open one student case</text>
+ <text class="body" x="220" y="138">Check the offer, records</text>
+ <text class="body" x="220" y="156">and student interview.</text>
+ </g>
+<g id="route" class="node">
+ <rect class="box" x="484" y="60" width="312" height="120" rx="6"/>
+ <text class="tag" x="640" y="92">02   /   ROUTER</text>
+ <text x="640" y="116">Choose the relevant skills</text>
+ <text class="body" x="640" y="138">Destination, reader, document</text>
+ <text class="body" x="640" y="156">and special circumstances</text>
+ </g>
+<g id="draft" class="node">
+ <rect class="box" x="912" y="60" width="296" height="120" rx="6"/>
+ <text class="tag" x="1060" y="92">03   /   WRITING</text>
+ <text x="1060" y="116">Follow the actual prompt</text>
+ <text class="body" x="1060" y="138">Check official sources. Draft</text>
+ <text class="body" x="1060" y="156">or coach as permitted.</text>
+ </g>
+<g id="link" class="node">
+ <rect class="box" x="912" y="280" width="296" height="120" rx="6"/>
+ <text class="tag" x="1060" y="312">04   /   LINKED FILES</text>
+ <text x="1060" y="336">Compare the full set</text>
+ <text class="body" x="1060" y="358">GS and SOP, partner letters,</text>
+ <text class="body" x="1060" y="376">research and evidence</text>
+ </g>
+
+<g id="check" class="node">
+  <polygon points="640,256 788,340 640,424 492,340" class="box"/>
+  <text x="640" y="332">Do the facts agree</text>
+  <text x="640" y="354">and pass review?</text>
+</g>
+<g id="fix" class="node">
+ <rect class="box" x="72" y="280" width="296" height="120" rx="6"/>
+ <text class="tag" x="220" y="312">REVISION</text>
+ <text x="220" y="336">Resolve missing evidence</text>
+ <text class="body" x="220" y="358">Ask a focused question.</text>
+ <text class="body" x="220" y="376">Update every affected file.</text>
+ </g>
+<g id="approve" class="node">
+ <rect class="box" x="484" y="504" width="312" height="104" rx="6"/>
+ <text class="tag" x="640" y="528">05   /   APPROVAL</text>
+ <text x="640" y="552">Confirm this revision</text>
+ <text class="body" x="640" y="574">Student and editor sign-off</text>
+ <text class="body" x="640" y="592">Payment settled or waived</text>
+ </g>
+<g id="end" class="node">
+ <rect class="box" x="912" y="504" width="296" height="104" rx="20"/>
+ <text class="tag" x="1060" y="528">06   /   RELEASE</text>
+ <text x="1060" y="552">Prepare the delivery folder</text>
+ <text class="body" x="1060" y="574">Clean Word files, form text</text>
+ <text class="body" x="1060" y="592">and public links as needed</text>
+ </g>
+
+<g id="example">
+<path d="M 72 508 V 604" fill="none" stroke="#1b4f9c" stroke-width="3"/>
+<text x="92" y="528" class="key" style="letter-spacing:1px">EXAMPLE   /   NEW OFFER</text>
+<text x="92" y="556" class="key">A campus change affects the GS,</text>
+<text x="92" y="576" class="key">the housing budget and the SOP.</text>
+<text x="92" y="596" class="key">Check all three before release.</text>
+</g>
+<path d="M 72 644 H 1208" stroke="#b7c3d4" fill="none"/>
+<line x1="72" x2="108" y1="680" y2="680" stroke="#3d4f72" stroke-width="2"/>
+<text x="120" y="684" class="key">Case progress</text>
+<line x1="316" x2="352" y1="680" y2="680" stroke="#3d4f72" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="364" y="684" class="key">Correction cycle</text>
+<text x="764" y="684" class="key">Private records and internal checks stay in the case folder.</text>
+</svg></div>
+<p class="note">A new offer restarts the checks. The student confirms the revised wording before release. The desk prepares files locally and leaves submission to the authorised person.</p>
+</div></body></html>

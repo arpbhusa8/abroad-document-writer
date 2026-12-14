@@ -1,0 +1,36 @@
+PRIVATE REVIEW   489b1adbf69317af
+D1.1  96 words / 506 characters
+D1.2  130 words / 755 characters
+D1.3  108 words / 629 characters
+D1.4  57 words / 290 characters
+D1 body total  391 words / 2186 characters
+D2.1  46 words / 236 characters
+D2.2  69 words / 344 characters
+D2.3  62 words / 362 characters
+D2.4  55 words / 304 characters
+D2.5  38 words / 217 characters
+D2 body total  270 words / 1471 characters
+
+BLOCKERS
+None recorded
+
+EDITOR REVIEW
+
+SOURCE MAP
+D1.1 [A] record | input/interview.txt#paragraph 2 | Training profile. Grade 12 in 2025. Lives with parents in Pokhara. Shop duties, club, family funding and invoice incident as recorded.
+D1.2 [A] record | input/interview.txt#paragraph 2 | Training profile. Grade 12 in 2025. Lives with parents in Pokhara. Shop duties, club, family funding and invoice incident as recorded.
+D1.2 [B] interview | Fictional interview, paragraph 3 | Choice of KBS in Melbourne, housing and cost plans, interest in accounting systems, goal of working in distribution in Nepal.
+D1.2 [C] public | https://www.kbs.edu.au/courses/bachelor-of-business-accounting | Kaplan Business School offers the Bachelor of Business (Accounting) in Melbourne. The standard option covers 24 subjects in 9 trimesters over 3 years. Introduction to Accounting is a prerequisite for Accounting Information Systems. The course also lists Financial Accounting.
+D1.3 [A] record | input/interview.txt#paragraph 2 | Training profile. Grade 12 in 2025. Lives with parents in Pokhara. Shop duties, club, family funding and invoice incident as recorded.
+D1.3 [B] interview | Fictional interview, paragraph 3 | Choice of KBS in Melbourne, housing and cost plans, interest in accounting systems, goal of working in distribution in Nepal.
+D1.3 [C] public | https://www.kbs.edu.au/courses/bachelor-of-business-accounting | Kaplan Business School offers the Bachelor of Business (Accounting) in Melbourne. The standard option covers 24 subjects in 9 trimesters over 3 years. Introduction to Accounting is a prerequisite for Accounting Information Systems. The course also lists Financial Accounting.
+D1.4 [A] record | input/interview.txt#paragraph 2 | Training profile. Grade 12 in 2025. Lives with parents in Pokhara. Shop duties, club, family funding and invoice incident as recorded.
+D2.1 [A] record | input/interview.txt#paragraph 2 | Training profile. Grade 12 in 2025. Lives with parents in Pokhara. Shop duties, club, family funding and invoice incident as recorded.
+D2.2 [A] record | input/interview.txt#paragraph 2 | Training profile. Grade 12 in 2025. Lives with parents in Pokhara. Shop duties, club, family funding and invoice incident as recorded.
+D2.3 [A] record | input/interview.txt#paragraph 2 | Training profile. Grade 12 in 2025. Lives with parents in Pokhara. Shop duties, club, family funding and invoice incident as recorded.
+D2.3 [B] interview | Fictional interview, paragraph 3 | Choice of KBS in Melbourne, housing and cost plans, interest in accounting systems, goal of working in distribution in Nepal.
+D2.3 [C] public | https://www.kbs.edu.au/courses/bachelor-of-business-accounting | Kaplan Business School offers the Bachelor of Business (Accounting) in Melbourne. The standard option covers 24 subjects in 9 trimesters over 3 years. Introduction to Accounting is a prerequisite for Accounting Information Systems. The course also lists Financial Accounting.
+D2.4 [A] record | input/interview.txt#paragraph 2 | Training profile. Grade 12 in 2025. Lives with parents in Pokhara. Shop duties, club, family funding and invoice incident as recorded.
+D2.4 [B] interview | Fictional interview, paragraph 3 | Choice of KBS in Melbourne, housing and cost plans, interest in accounting systems, goal of working in distribution in Nepal.
+D2.4 [C] public | https://www.kbs.edu.au/courses/bachelor-of-business-accounting | Kaplan Business School offers the Bachelor of Business (Accounting) in Melbourne. The standard option covers 24 subjects in 9 trimesters over 3 years. Introduction to Accounting is a prerequisite for Accounting Information Systems. The course also lists Financial Accounting.
+D2.5 [B] interview | Fictional interview, paragraph 3 | Choice of KBS in Melbourne, housing and cost plans, interest in accounting systems, goal of working in distribution in Nepal.

@@ -1,0 +1,36 @@
+# Which instructions apply?
+
+Reviewed 14 December 2026. Firecrawl retrieved the public guides linked below. These are starting points for research. Open the current form and the rules for the actual applicant, intake and programme before every job. Record the date and exact question. A university questionnaire and a visa application can both use “GS” and ask different things.
+
+## Australia
+
+[Home Affairs GS guidance](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-student-requirement) applies to applications lodged from 23 March 2024. The department prefers responses in the application form, in English, up to **150 words each**. Attach supporting material in ImmiAccount. Evidence carries more weight than an unsupported assertion. Study must be the primary purpose. A possible later permanent residence application does not itself count against an applicant under GS. Leave the student's genuine plans intact.
+
+| Field | What the student needs to explain | Evidence to check |
+| --- | --- | --- |
+| Circumstances | Present activity, family, community, work and economic position. | Actual household responsibilities, study record, recent work or business activity, sponsor sources. |
+| Choice | Why Australia, this provider and this course, including what studying and living there involves. Explain why a similar local option was passed over when relevant. | Current offer, handbook, local comparison, assessment or practical requirements, realistic housing and cost plan. |
+| Benefit | How study builds on earlier learning or a change of field and helps the student's future. | Prior task, relevant unit, plausible first role, qualifications and supported pay information where material. |
+| Other | Relevant facts still missing. Keep it short when little remains. | Specific history, context or unusual circumstance. Never default to a clean visa history. |
+| Conditional | Check for the additional question if the student has held a student visa or is applying in Australia from a non-student visa. | Copy the actual prompt. For previous Australian study review the full record, progress, changes and gaps over two months during an academic year. |
+
+Run the [Document Checklist Tool](https://immi.homeaffairs.gov.au/visas/web-evidentiary-tool) with passport country and provider, then recheck before submission. The [Subclass 500 page](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500) covers evidence and English translations. Check the exact requirements for translators. Do not freeze costs, work restrictions or test thresholds in a template.
+
+## Other routes seen in this file
+
+| Reader | Practical consequence |
+| --- | --- |
+| [Immigration New Zealand](https://www.immigration.govt.nz/process-to-apply/applying-for-a-visa/providing-evidence-and-documents-to-support-your-visa-application/genuine-intentions-to-study-in-new-zealand/) | Explain course and provider choice, previous education, changed plans, funds and their source, onward arrangements, home circumstances and immigration history. For multi-year study include a credible later-year funding plan. Use a separate row per year. Check the [fee-paying visa page](https://www.immigration.govt.nz/visas/fee-paying-student-visa/) before deciding evidence. |
+| [Canadian study permit](https://www.canada.ca/en/immigration-refugees-citizenship/services/study-canada/study-permit/get-documents.html) | IRCC recommends a letter of explanation. Explain the choice of Canada and understanding of student responsibilities. Check acceptance, applicable attestation, identity, financial support, local instructions and exceptions separately. Do not copy old titles, durations or financial thresholds. |
+| [UK Student route](https://www.gov.uk/government/publications/student-route-caseworker-guidance/student-and-child-student) | Caseworker guidance covers gaps, progression, research into the course and sponsor, living arrangements, dependants and later plans. Treat this as context for checking consistency. A university may ask for a different statement. |
+| [UCAS undergraduate from 2026](https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/the-new-personal-statement-for-2026-entry) | Three responses cover motivation, academic preparation and preparation outside education. Each needs at least 350 characters. The total is 4,000 characters including spaces. Use the live counter. Follow [UCAS authorship guidance](https://www.ucas.com/applying/applying-to-university/writing-your-personal-statement/a-guide-to-using-ai-and-chatgpt-with-your-personal-statement). Coach with questions and feedback, keep the words the student's own. Do not supply a generated submission. |
+| [Korean Embassy in Nepal](https://np.mofa.go.kr/np-en/wpge/m_1714/contents.do) | Check D-2 vs D-4 and the notice for the relevant semester. For example, [spring 2027](https://np.mofa.go.kr/np-en/brd/m_25533/view.do?seq=229&page=1) has its own PDF. Only the notice page was confirmed here. Read the attachment for the actual intake. Treat the sample cover letter and study plan as separate jobs if requested. |
+| US graduate, German motivation or other direct admission | Start with the department's current prompt. [Berkeley Graduate Division](https://grad.berkeley.edu/admissions/application-process/writing-your-statements/) illustrates how to connect preparation, research interests, programme fit and goals through specific examples. Its length advice belongs to Berkeley. Verify whether motivation, personal history and a research proposal are separate. |
+
+## Scope of a paid service
+
+Check authorisation before offering personalised immigration advice or preparing immigration documents. [Australian Home Affairs](https://immi.homeaffairs.gov.au/help-support/who-can-help-with-your-application/overview) includes some document preparation in immigration assistance. [Canada](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigration-citizenship-representative/choose.html) restricts paid advice and representation. [New Zealand](https://www.immigration.govt.nz/process-to-apply/information-for-immigration-professionals/who-can-give-immigration-advice/) describes an offshore student-visa exemption with specific scope. Where unclear, refer the question to an authorised professional. This desk does not assess eligibility, make declarations, submit applications or determine the business's legal status.
+
+## Editing and AI reports
+
+Use [Humanizer](https://github.com/blader/humanizer) for permitted editing. Compare the result with the student's words and facts. Follow disclosure rules and keep a version record. [Turnitin describes possible misclassification](https://guides.turnitin.com/hc/en-us/articles/22774058814093-Using-the-AI-Writing-Report) and [requires at least 300 words of qualifying prose](https://guides.turnitin.com/hc/en-us/articles/28234943089933-File-requirements-for-an-AI-Writing-Report). A single 150-word GS field cannot meet that minimum by itself. Never present a missing score as a pass. Never alter a report or add errors to influence it. Obtain permission before sending student text to any external service.
