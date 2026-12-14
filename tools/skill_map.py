@@ -149,8 +149,8 @@ def panels():
         if not groups[2]:
             groups[2] = ["Student original", "Feedback only"]
         if "voice" in names:
-            groups[2].insert(1, "+ Humanizer")
-        groups[3].append("Prepare Word draft")
+            groups[2][1:1] = ["+ Humanizer", "+ aigc-reduce"]
+        groups[3].append("Final for approval" if "ucas" not in docs else "Student text only")
         assert max(map(len, groups)) <= 6
         yield panel(
             n,

@@ -4,6 +4,7 @@ The Codex plugin installs the workflow and the following local skill files toget
 
 | Skill | Source | Licence |
 | --- | --- | --- |
+| AIGC Reduce | [xiaofenggan01/aigc-reduce](https://github.com/xiaofenggan01/aigc-reduce/tree/40e0d2d080dd0e7998bbb7275c370e27a37f598e) | MIT |
 | Humanizer 4.0.0 | [blader/humanizer](https://github.com/blader/humanizer) | MIT |
 | Firecrawl, search and scrape | [firecrawl/skills](https://github.com/firecrawl/skills/tree/62553b444434279dff0954480192c6a59fe2cddc/skills/core) | ISC |
 | Diagram Design 2.6.250 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design/tree/b64e49e51b14eeb2bdf085f1f5e15e650581abe8) | MIT and [third-party notices](.agents/skills/diagram-design/THIRD_PARTY_LICENSES.md) |

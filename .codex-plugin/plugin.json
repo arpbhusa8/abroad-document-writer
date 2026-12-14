@@ -1,6 +1,6 @@
 {
   "name": "abroad-document-writer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Route student GS, SOP, evidence and linked documents for applicants from Nepal.",
   "skills": "./.agents/skills/",
   "interface": {"displayName":"Abroad Document Writer","shortDescription":"Prepare and review study application documents."}

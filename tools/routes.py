@@ -64,6 +64,42 @@ RESEARCH = {"proposal", "research"}
 FAMILY = {"partner", "relationship"}
 
 
+def preflight(kinds, destination=""):
+    warnings = []
+    for k in kinds:
+        if k not in KINDS:
+            warnings.append(
+                f"{k}: no drafting directive. Continue supported work separately."
+            )
+        elif k == "ucas":
+            warnings.append(
+                "UCAS: feedback and student original only. No generated submission."
+            )
+        elif k == "outline":
+            warnings.append("Assignment: planning only. No assessed submission.")
+        elif k == "relationship":
+            warnings.append(
+                "Relationship story: Word storyboard only. No automatic slides or PDF."
+            )
+        elif k == "sop" and destination and country(destination) == "other":
+            warnings.append(
+                "No dedicated SOP skill for this destination. Use the general SOP and verify instructions."
+            )
+        else:
+            skill = KINDS[k] or country(destination) + "-sop"
+            if not (SKILLS / ("sop-" + skill) / "SKILL.md").is_file():
+                warnings.append(f"{k}: missing drafting skill sop-{skill}.")
+    print(
+        "Step 1 | "
+        + (
+            " ".join(warnings)
+            if warnings
+            else "Requested document types have drafting instructions."
+        )
+    )
+    return warnings
+
+
 def resolve(c):
     code = country(c["destination"])
     kinds = [d["kind"] for d in c["documents"]]
@@ -158,11 +194,22 @@ def plan(folder, c, full=False):
     for i, name in enumerate(names, 1):
         text = (SKILLS / ("sop-" + name) / "SKILL.md").read_text()
         body.append(f"## {i}. sop-{name}\n\n" + text.split("---", 2)[2].strip())
+        if name == "voice":
+            body.append(
+                "### Immediately after Humanizer · aigc-reduce\nApply the bundled aigc-reduce English proofreading and protected-fact checks only. Use working/edit-audit.json from review. Never require a detector report or modify original-only submissions."
+            )
     work = folder / "working"
     work.mkdir(exist_ok=True)
     content = "\n\n".join(body) + "\n"
     (work / "skills.md").write_text(content)
-    print(content if full else "Skills in working/skills.md: " + " → ".join(names))
+    print(
+        content
+        if full
+        else "Skills in working/skills.md: "
+        + " → ".join(
+            "voice (Humanizer → aigc-reduce)" if n == "voice" else n for n in names
+        )
+    )
     return names
 
 

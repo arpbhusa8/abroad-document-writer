@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11"
-# dependencies = ["python-docx==1.2.0","pypdfium2>=4.30,<6","Pillow>=11,<14"]
+# dependencies = ["python-docx==1.2.0","pypdfium2>=4.30,<6","Pillow>=11,<14","playwright>=1.50,<2"]
 # ///
 """Case preparation, review and controlled Word export for the SOP desk."""
 
@@ -19,8 +19,11 @@ from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 
+from tools.pages import capture
+from tools.editing import audit, snapshot
+from tools.routes import preflight
 from tools.filing import homes, file_pack, component
-from tools.read_files import inputs, read
+from tools.read_files import inputs, read, excerpts
 from tools.routes import (
     COUNTRIES,
     FIELDS,
@@ -392,12 +395,13 @@ def export(c, folder, out, status):
         doc.save(out / "Supporting links.docx")
 
 
-def review(folder, release=None):
+def review(folder, release=None, finish=False):
     inputs_cached.cache_clear()
     c = json.loads((folder / "case.json").read_text())
     plan(folder, c)
     manifest = dict(inputs_cached(folder))
     errors, notes, counts, ledger = validate(c, folder)
+    errors.extend(audit(folder, c))
     if folder.name != "DEMO" and any(
         "Fictional training notes" in str(s) or "Training profile." in str(s)
         for s in c["sources"].values()
@@ -433,7 +437,9 @@ def review(folder, release=None):
         *ledger,
     ]
     (folder / "QA.txt").write_text("\n".join(summary))
-    print("\n".join(summary[: summary.index("SOURCE MAP")]))
+    print(f"Revision {rev} | {len(errors)} blockers, {len(notes)} notes. See QA.txt.")
+    if errors:
+        print("\n".join(errors[:5]))
     if errors:
         raise SystemExit(1)
     if release:
@@ -461,6 +467,12 @@ def review(folder, release=None):
     if not release:
         (out / "reviewed-input.txt").write_text(rev)
     print(out)
+    if finish and not release:
+        ready = folder / "final" / rev
+        ready.mkdir(exist_ok=True, parents=True)
+        export(c, folder, ready, status if folder.name == "DEMO" else "")
+        file_pack(folder, c, ready, True, ready=True)
+        print("Final files for approval:", ready)
     return rev
 
 
@@ -474,15 +486,42 @@ def main():
         help="Private data directory for installed plugin users",
     )
     sub = parser.add_subparsers(dest="action", required=True)
-    for op in ["new", "organize", "read", "route", "review", "release"]:
+    for op in [
+        "new",
+        "organize",
+        "read",
+        "find",
+        "pages",
+        "before-edit",
+        "route",
+        "review",
+        "final",
+        "release",
+    ]:
         cmd = sub.add_parser(op)
         cmd.add_argument("case")
+        if op == "find":
+            cmd.add_argument("query")
+            cmd.add_argument("--limit", type=int, default=1200)
+        if op == "route":
+            cmd.add_argument("--full", action="store_true")
+        if op == "pages":
+            cmd.add_argument("file")
+            choose = cmd.add_mutually_exclusive_group()
+            choose.add_argument("--pages", type=int, nargs="+")
+            choose.add_argument("--match")
+            cmd.add_argument(
+                "--region",
+                type=int,
+                nargs=4,
+                metavar=("LEFT", "TOP", "RIGHT", "BOTTOM"),
+            )
         if op in ("new", "organize"):
             cmd.add_argument("--client")
         if op == "new":
-            cmd.add_argument("kind", choices=KINDS)
+            cmd.add_argument("kind")
             cmd.add_argument("--country", default="")
-            cmd.add_argument("--also", nargs="+", choices=KINDS, default=[])
+            cmd.add_argument("--also", nargs="+", default=[])
             cmd.add_argument("--flags", nargs="+", choices=FLAGS, default=[])
         if op == "release":
             cmd.add_argument("revision")
@@ -495,6 +534,13 @@ def main():
     args = parser.parse_args()
     if not re.fullmatch("[A-Z0-9][A-Z0-9_-]{1,39}", args.case):
         parser.error("Use a short uppercase case ID.")
+    if args.action == "new":
+        kinds = [args.kind, *args.also]
+        preflight(kinds, args.country)
+        if set(kinds) - KINDS.keys():
+            parser.error(
+                "Unsupported output. Use the supported kinds in Guide/skills.md."
+            )
     workspace = args.workspace.resolve()
     if (workspace / "Cases").is_symlink():
         parser.error("Cases must be a local directory")
@@ -511,7 +557,7 @@ def main():
     folder = workspace / "Cases" / args.case
     if folder.is_symlink() or any(
         (folder / n).is_symlink()
-        for n in ["input", "public", "working", "review", "delivery"]
+        for n in ["input", "public", "working", "review", "delivery", "final"]
     ):
         parser.error("Use local case folders.")
     try:
@@ -519,13 +565,25 @@ def main():
             new(folder, args.kind, args.country, args.also, args.flags, args.client)
         elif args.action == "organize":
             homes(folder, json.loads((folder / "case.json").read_text()), args.client)
+        elif args.action == "find":
+            print(excerpts(folder, args.query, args.limit))
+        elif args.action == "before-edit":
+            snapshot(folder, json.loads((folder / "case.json").read_text()))
+        elif args.action == "pages":
+            files = dict(inputs(folder))
+            name = args.file if args.file.startswith("input/") else "input/" + args.file
+            if name not in files:
+                raise ValueError("Select a file under this case's input folder.")
+            capture(folder, name, files[name], args.pages, args.match, args.region)
         elif args.action == "read":
+            c = json.loads((folder / "case.json").read_text())
+            preflight([d["kind"] for d in c["documents"]], c["destination"])
             read(folder)
             plan(folder, json.loads((folder / "case.json").read_text()))
         elif args.action == "route":
-            plan(folder, json.loads((folder / "case.json").read_text()), full=True)
-        elif args.action == "review":
-            review(folder)
+            plan(folder, json.loads((folder / "case.json").read_text()), full=args.full)
+        elif args.action in ("review", "final"):
+            review(folder, finish=args.action == "final")
         else:
             review(folder, args.revision)
     except (KeyError, ValueError, TypeError, OSError) as e:

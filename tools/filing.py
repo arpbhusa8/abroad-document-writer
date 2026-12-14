@@ -101,7 +101,7 @@ def homes(folder, c, client=None):
     return result
 
 
-def file_pack(folder, c, out, approved):
+def file_pack(folder, c, out, approved, ready=False):
     if not (folder / "filing.json").exists():
         return
     paths = homes(folder, c)
@@ -110,7 +110,12 @@ def file_pack(folder, c, out, approved):
         home = paths[kind]
         stem = f"{i}-{kind}"
         if approved:
-            target = directory(home / "Output", out.name)
+            target = directory(
+                directory(home / "Output", "Ready for approval")
+                if ready
+                else home / "Output",
+                out.name,
+            )
             files = [out / (stem + ".docx"), *out.glob(stem + "-*.txt")]
             if i == 1 and (out / "Supporting links.docx").is_file():
                 files.append(out / "Supporting links.docx")

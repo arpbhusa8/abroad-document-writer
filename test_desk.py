@@ -84,6 +84,62 @@ class TestDesk(unittest.TestCase):
         with self.assertRaises(ValueError):
             desk.new(self.f.parent / "A3", "sop", "UK", client="../wrong")
 
+    def test_finished_files(self):
+        path = desk.homes(self.f, self.c, "Fictional")["gs"]
+        (self.f / "case.json").write_text(json.dumps(self.c))
+        desk.snapshot(self.f, self.c)
+        rev = desk.review(self.f, finish=True)
+        pack = path / "Output" / "Ready for approval" / rev
+        self.assertTrue((pack / "1-gs.docx").exists())
+        self.assertEqual(len(list(pack.glob("*.txt"))), 4)
+        self.assertFalse((self.f / "delivery").exists())
+        with ZipFile(pack / "1-gs.docx") as doc:
+            self.assertFalse(
+                any(b"DRAFT FOR REVIEW" in doc.read(k) for k in doc.namelist())
+            )
+        self.assertTrue(
+            json.loads((self.f / "working/edit-audit.json").read_text())[0][
+                "comparisons"
+            ]
+        )
+
+    def test_protected_loss(self):
+        self.parts[0]["answer"] = "I received NPR 12,000."
+        desk.snapshot(self.f, self.c)
+        self.parts[0]["answer"] = "I received support."
+        self.blocked("lost protected facts")
+
+    def test_local_pages(self):
+        pdf = self.f / "input" / "offer.pdf"
+        Image.new("RGB", (360, 480), "white").save(pdf)
+        desk.read(self.f)
+        key = dict(desk.inputs(self.f))["input/offer.pdf"]
+        png = self.f / "working" / "pages" / key / "p1.png"
+        crop = desk.capture(
+            self.f, "input/offer.pdf", key, [1], region=[0, 0, 100, 50]
+        )[0]
+        with Image.open(crop) as image:
+            self.assertEqual(image.height, 792)
+        before = png.stat().st_mtime_ns
+        desk.read(self.f)
+        self.assertEqual(png.stat().st_mtime_ns, before)
+        with self.assertRaises(ValueError):
+            desk.capture(self.f, "input/offer.pdf", key, [2])
+        self.assertLessEqual(len(desk.excerpts(self.f, "private", 20)), 20)
+        self.assertIn("Local private", desk.excerpts(self.f, "private"))
+        self.record.write_text("Changed")
+        with self.assertRaises(ValueError):
+            desk.excerpts(self.f, "private")
+
+    def test_preflight(self):
+        self.assertIn("no drafting", desk.preflight(["sop", "unlisted"], "UK")[0])
+        self.assertIn("feedback", desk.preflight(["ucas"], "UK")[0])
+        self.assertFalse(desk.preflight(["sop"], "UK"))
+        desk.plan(self.f, self.c)
+        text = (self.f / "working/skills.md").read_text()
+        self.assertLess(text.index("sop-voice"), text.index("aigc-reduce"))
+        self.assertLess(text.index("aigc-reduce"), text.index("sop-review"))
+
     def test_length(self):
         self.parts[0].update(max_words=200, answer="word " * 149 + "\nmore words")
         self.blocked("got 151")

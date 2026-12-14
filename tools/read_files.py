@@ -89,7 +89,23 @@ def read(folder):
         tmp.write_text(json.dumps(c, ensure_ascii=False, indent=2))
         tmp.replace(case)
         print("Inputs changed. Review checks and source confirmations reset.")
+    from .pages import capture
+
+    previous = json.loads(index.read_text()) if index.exists() else {}
+    seen = set()
     for name, digest in manifest.items():
+        if digest in seen:
+            continue
+        seen.add(digest)
+        if previous.get(name) == digest and (out / (digest + ".txt")).exists():
+            continue
+        if (folder / name).suffix.lower() in (".doc", ".docx", ".pdf"):
+            try:
+                capture(folder, name, digest)
+            except Exception as exc:
+                print(
+                    f"{name}: no screenshots ({type(exc).__name__}). Check selected local text, tables and original images."
+                )
         dest = out / (digest + ".txt")
         if dest.exists():
             continue
@@ -104,5 +120,42 @@ def read(folder):
         dest.write_text("\n\n".join(blocks) or "[No text. Review original.]")
     (out / "index.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
     print(
-        f"{len(manifest)} files indexed. Use working/index.json. Check original pages and all embedded images."
+        f"{len(manifest)} files, {len(seen)} unique. Use find for excerpts or pages for images."
+    )
+
+
+def excerpts(folder, query, limit=1200):
+    """Bound the combined response, not just the size of individual matches."""
+    import re
+
+    out = folder / "working"
+    manifest = json.loads((out / "index.json").read_text())
+    if manifest != dict(inputs(folder)):
+        raise ValueError("Inputs changed. Run read first.")
+    terms = [t.strip() for t in query.split("|") if t.strip()]
+    if not terms:
+        raise ValueError("Provide keywords separated by |.")
+    pattern = re.compile("|".join(map(re.escape, terms)), re.I)
+    seen = set()
+    hits = []
+    remaining = min(4000, max(1, limit))
+    for name, digest in manifest.items():
+        if digest in seen:
+            continue
+        seen.add(digest)
+        data = (out / (digest + ".txt")).read_text()
+        blocks = re.split(r"^--- (.*?) ---\n", data, flags=re.M)
+        for label, block in zip(blocks[1::2], blocks[2::2]):
+            text = " ".join(block.split())
+            match = pattern.search(text)
+            if match:
+                start = max(0, match.start() - 60)
+                item = f"{name} [{label}] {text[start : start + 210]}"
+                hits.append(item[:remaining])
+                remaining -= len(item) + 1
+                if remaining <= 0:
+                    return "\n".join(hits)
+    return (
+        "\n".join(hits)
+        or "No indexed match. Check image pages before concluding a fact is absent."
     )
