@@ -2,7 +2,7 @@
 
 A Codex plugin for student applications from Nepal. It selects country and document skills, checks linked statements and prepares Word review packs.
 
-## Install all 51 skills together
+## Install all 52 skills together
 
 Clone the repository using the GitHub Code button or GitHub CLI. Private repositories require read access. From the root of the clone, run these commands in a terminal.
 
@@ -11,7 +11,7 @@ codex plugin marketplace add "$PWD"
 codex plugin add abroad-document-writer@abroad-document-writer
 ```
 
-Start a new Codex session in a private work folder and invoke `$sop-router`. For example, “Start NP101 for Sample Student, a UK MRes statement and research proposal.” The plugin includes the router, 41 specialist skills and [nine supporting skills](THIRD_PARTY.md). Installing the router file alone omits its dependencies. You can also open the full checkout as a Codex workspace without a separate plugin installation.
+Start a new Codex session in a private work folder and invoke `$sop-router`. For example, “Start NP101 for Sample Student, a UK MRes statement and research proposal.” The plugin includes the router, 41 specialist skills and [ten supporting skills](THIRD_PARTY.md). Installing the router file alone omits its dependencies. You can also open the full checkout as a Codex workspace without a separate plugin installation.
 
 Install [uv](https://docs.astral.sh/uv/) for document processing. The first desk command resolves Python packages. English OCR uses Tesseract. Public web research needs the Firecrawl CLI and your own account where required. Check `firecrawl --status` before research. Keep credentials and student records out of Git. Diagram Design and i-have-adhd are available on demand.
 
@@ -34,6 +34,8 @@ The setting persists per case. Codex assesses evidence, researches requirements 
 Run `uv run desk.py new NP110 commonapp` for [first-year essay coaching](.agents/skills/sop-commonapp/SKILL.md). Use existing notes or a student draft. The workflow returns private guidance on topic, prompt, structure and revision. A finished student original can be exported as Word and plain text.
 
 ## Compact workflow
+
+The bundled [Caveman adaptation](.agents/skills/caveman/SKILL.md) keeps operational updates short. Input files, evidence, prompts, questions, coaching and finished documents retain their full wording. No new flags, hooks, credentials or background services are needed. Read working/skills.md once per changed route. Use find and pages to check the relevant passages.
 
 Ask Codex to prepare the finished documents from the available evidence. It flags unsupported outputs first, omits optional unsupported claims and asks only about essential gaps. It writes case.json, edits where allowed and runs final. The CLI handles local checks and export. Codex performs the writing.
 

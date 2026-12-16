@@ -3,7 +3,6 @@
 from pathlib import Path
 from contextlib import closing
 import shutil, subprocess, tempfile
-import pypdfium2 as pdfium
 
 
 def word_pdf(path, target):
@@ -47,7 +46,13 @@ def word_pdf(path, target):
                 executable_path=str(brave) if brave.exists() else None
             )
             page = browser.new_page(java_script_enabled=False, offline=True)
-            page.goto(html.as_uri())
+            # Quick Look adds a page-height wrapper plus padding before scaling.
+            # Override only the temporary preview, with JavaScript still disabled.
+            preview = html.with_name("Print.html")
+            css = b"<style>@media print {body>div:only-child{min-height:0!important}}</style>"
+            with preview.open("xb") as output:
+                output.write(html.read_bytes().replace(b"</head>", css + b"</head>", 1))
+            page.goto(preview.as_uri())
             page.pdf(path=target, format="A4", print_background=True, scale=1.2)
             browser.close()
         print("Quick Look preview. Page numbers may differ from Word.")
@@ -69,6 +74,8 @@ def capture(folder, name, digest, pages=None, query=None, region=None):
         path = pdf
     if path.suffix.lower() != ".pdf":
         raise ValueError("Select a PDF or Word document.")
+    import pypdfium2 as pdfium
+
     with pdfium.PdfDocument(path) as doc:
         selected = list(dict.fromkeys(pages or []))
         hits = []

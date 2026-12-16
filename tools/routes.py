@@ -1,5 +1,6 @@
 """Resolve a case to local Codex instructions. Only structured values select paths."""
 
+import re
 from pathlib import Path
 
 SKILLS = Path(__file__).resolve().parents[1] / ".agents/skills"
@@ -66,36 +67,20 @@ FAMILY = {"partner", "relationship"}
 
 
 INTAKE_RULE = (
-    "At intake, check supplied client records and confirmed permissions first. "
-    "Request missing compulsory documents together once, explaining why each is required. "
-    "Include only essential unresolved facts, conflicts or permissions. "
-    "If nothing compulsory is missing, proceed without questions. "
-    "Prepare every permitted document from supplied facts without inventing details. "
-    "Optional records and submission-only attachments never delay writing. "
-    "Treat later requests for examples as internal checks unless compulsory. "
-    "Respect recipient authorship rules."
+    "Check records and permissions first. Respect recipient authorship rules. "
+    "Request missing compulsory documents together once, naming each reason and output. "
+    "Include essential conflicts or permissions. Accept valid equivalents. "
+    "Otherwise proceed without questions. Never invent facts or wait for optional "
+    "examples or submission-only attachments."
 )
-
 
 AUTO_RULE = """## Auto mode
 
-Prepare the requested outputs now. Use the minimum evidence needed to write each one.
-Identify the reader, task and prompt from the request and authorized records. Verify
-public instructions yourself. Choose the structure and tone. Treat checklists and
-specialist requests for examples as internal guidance. Never send a questionnaire.
-Accept confirmed answers or equivalent records where allowed. Request a specific
-file only when the recipient requires that file for preparation or no equivalent
-can establish an essential fact. Omit unsupported optional claims. Ignore missing
-submission-only attachments for writing. Never assume consent or authorship.
-
-For each document, update needs in case.json with outstanding preparation gaps only.
-Each entry has stage "preparation", item and reason. Resolve entries when evidence
-arrives. Refresh with route ID before asking. Use one short request for all remaining
-essentials, naming the affected outputs. Never repeat a request already answered.
-If none remain, skip intake questions. Complete independent work now, recording
-blocked outputs privately outside the active export. Preserve coaching restrictions.
-Draft, check and run final ID for permitted work. Return files for approval.
-Never release, send or submit automatically."""
+Infer task and reader, verify public requirements, choose structure and tone.
+No questionnaire. Use minimum evidence. Record unresolved essentials per document
+in case.json needs (stage "preparation", item, reason). Remove resolved entries.
+Refresh with route ID before asking. Preserve blocked work privately and finish
+independent outputs now. Never infer consent, release, send or submit."""
 
 
 def preparation_gaps(c):
@@ -161,7 +146,6 @@ def preflight(kinds, destination=""):
             else "Requested document types have drafting instructions."
         )
     )
-    print(INTAKE_RULE)
     return warnings
 
 
@@ -250,37 +234,33 @@ def resolve(c):
     return list(dict.fromkeys(steps))
 
 
-def plan(folder, c, full=False):
+def plan(folder, c, full=False, *, quiet=False):
     names = resolve(c)
-    body = [
-        "# Skills for this case",
-        INTAKE_RULE,
-        "Apply these instructions in order within Guide/workflow.md. No approvals are inferred.",
-    ]
+    compact = (SKILLS / "caveman/SKILL.md").read_text().split("---", 2)[2].strip()
+    body = [compact, "Follow Guide/workflow.md in order. Never assume approval.", INTAKE_RULE]
     if c.get("auto") is True:
         body.append(AUTO_RULE)
     for i, name in enumerate(names, 1):
         text = (SKILLS / ("sop-" + name) / "SKILL.md").read_text()
-        body.append(f"## {i}. sop-{name}\n\n" + text.split("---", 2)[2].strip())
+        instructions = text.split("---", 2)[2].strip()
+        # Historical section pointers are for maintainers. Keep all live rules.
+        instructions = re.sub(r" Archive sections [0-9, and]+\.$", "", instructions)
+        body.append(f"## {i}. sop-{name}\n\n" + instructions)
     work = folder / "working"
     work.mkdir(exist_ok=True)
     content = "\n\n".join(body) + "\n"
-    (work / "skills.md").write_text(content)
-    print(
-        content
-        if full
-        else "Skills in working/skills.md: "
-        + " → ".join(
-            "voice (Humanizer → Rephrasy → StealthHumanizer → aigc-reduce)" if n == "voice" else n for n in names
-        )
-    )
-    if c.get("auto") is True:
-        print("Auto mode enabled. Apply working/skills.md.")
-        gaps = preparation_gaps(c)
-        if gaps:
-            print("Outstanding preparation needs to verify:")
-            for gap in gaps:
-                print("- " + gap)
+    path = work / "skills.md"
+    changed = not path.exists() or path.read_text() != content
+    if changed:
+        path.write_text(content)
+    if full:
+        print(content)
+    elif changed or not quiet:
+        mode = "Auto" if c.get("auto") is True else "Standard"
+        print(f"{mode} · working/skills.md · " + " → ".join(names))
+    if not quiet:
+        for gap in preparation_gaps(c):
+            print("- " + gap)
     return names
 
 

@@ -5,6 +5,6 @@ description: "Collect the minimum records for one named application and resolve 
 
 # Intake
 
-Use Guide/intake.md and the reader's actual instructions. Confirm processing consent and permitted assistance. Compare the offer against the spelling, degree, intake, campus, credits, fees, conditions and student account. In working/index.json check each relevant file and original page, including scans and translations. Assign source IDs for records and dated interviews. Treat OCR as provisional.
+Use Guide/intake.md internally. Verify consent and assistance rules. Inspect relevant originals, scans and translations via working/index.json, cached pages and find. Treat OCR as provisional. Assign IDs to records and dated interviews. Match offer, student account, name, degree, campus, intake, credits, fees and conditions.
 
-Build the education and work chronology with original calendars. Record gaps, conflicting dates, missing pages and mixed identities in issues. Use the cached page images and bounded find excerpts. Check existing evidence before asking. Consolidate missing compulsory records and essential unresolved facts at intake. A checklist item alone never makes a document compulsory. Omit unsupported optional claims. Keep nonblocking omissions in private notes outside issues. Never fill gaps from previous applicants. When the destination is known, update case.json and re-route before drafting. Archive sections 2, 3 and 25.
+Build education and work history in original calendars. Log essential gaps, contradictions, mixed identities or missing pages in issues. Keep optional omissions private. Never reuse other applicants' facts. Update case.json and re-route when destination becomes known.

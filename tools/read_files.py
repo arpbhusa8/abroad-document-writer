@@ -4,11 +4,11 @@ from io import BytesIO
 from zipfile import ZipFile
 from xml.etree import ElementTree as ET
 import subprocess, json, hashlib
-import pypdfium2 as pdfium
-from PIL import Image, ImageOps
 
 
 def ocr(image):
+    from PIL import ImageOps
+
     buf = BytesIO()
     ImageOps.exif_transpose(image).convert("RGB").save(buf, "PNG")
     result = subprocess.run(
@@ -26,15 +26,17 @@ def ocr(image):
 def extract(path):
     ext = path.suffix.lower()
     if ext == ".pdf":
-        pdf = pdfium.PdfDocument(path)
-        for i in range(len(pdf)):
-            page = pdf[i]
-            text = page.get_textpage().get_text_bounded().strip()
-            if len(text) < 50:
-                text += "\n" + ocr(
-                    page.render(scale=min(3, 3500 / max(page.get_size()))).to_pil()
-                )
-            yield f"Page {i + 1}", text
+        from contextlib import closing
+        import pypdfium2 as pdfium
+
+        with pdfium.PdfDocument(path) as pdf:
+            for i in range(len(pdf)):
+                with closing(pdf[i]) as page:
+                    text = page.get_textpage().get_text_bounded().strip()
+                    if len(text) < 50:
+                        scale = min(3, 3500 / max(page.get_size()))
+                        text += "\n" + ocr(page.render(scale=scale).to_pil())
+                yield f"Page {i + 1}", text
     elif ext == ".docx":
         with ZipFile(path) as z:
             w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
@@ -52,6 +54,8 @@ def extract(path):
                 if name.startswith("word/media/"):
                     yield name, "[Embedded media. Inspect in Word.]"
     elif ext in (".jpg", ".jpeg", ".png", ".tif", ".tiff", ".webp"):
+        from PIL import Image
+
         with Image.open(path) as img:
             for i in range(getattr(img, "n_frames", 1)):
                 img.seek(i)
@@ -79,7 +83,8 @@ def read(folder):
     out.mkdir(exist_ok=True)
     manifest = dict(inputs(folder))
     index = out / "index.json"
-    if index.exists() and json.loads(index.read_text()) != manifest:
+    previous = json.loads(index.read_text()) if index.exists() else None
+    if previous is not None and previous != manifest:
         case = folder / "case.json"
         c = json.loads(case.read_text())
         c["checks"] = dict.fromkeys(c["checks"], False)
@@ -91,13 +96,12 @@ def read(folder):
         print("Inputs changed. Review checks and source confirmations reset.")
     from .pages import capture
 
-    previous = json.loads(index.read_text()) if index.exists() else {}
     seen = set()
     for name, digest in manifest.items():
         if digest in seen:
             continue
         seen.add(digest)
-        if previous.get(name) == digest and (out / (digest + ".txt")).exists():
+        if previous and previous.get(name) == digest and (out / (digest + ".txt")).exists():
             continue
         if (folder / name).suffix.lower() in (".doc", ".docx", ".pdf"):
             try:
@@ -118,7 +122,8 @@ def read(folder):
                 f"[Review original manually. Extraction failed with {type(e).__name__}.]"
             )
         dest.write_text("\n\n".join(blocks) or "[No text. Review original.]")
-    (out / "index.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
+    if previous != manifest:
+        index.write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
     print(
         f"{len(manifest)} files, {len(seen)} unique. Use find for excerpts or pages for images."
     )

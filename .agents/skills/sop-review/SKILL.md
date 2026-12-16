@@ -5,6 +5,6 @@ description: "Verify the whole case and prepare a controlled Word review pack."
 
 # Review
 
-Read Guide/workflow.md for final checks. Confirm the recipient allows this help. Reconcile all source IDs against originals, review unresolved issues and compare question order, calendar dates, currency periods, course spellings and word counters. Inspect rendered documents and public links for personal data.
+Check permission, originals, source IDs, unresolved issues, dates, currency periods, course names, prompt order and counts. For each prompt verify the answer addresses every part. Replace unsupported praise with verified detail or omit it. Preserve student originals. Return Common App coaching privately.
 
-For Common App coaching, deliver the private feedback note directly. Only include a finished student original in exports. Use uv run desk.py final ID for exportable work. Resolve blockers and review notes and deliver direct links to clean final files for approval. Ask the applicant and editor to confirm the exact revision. Only use release with the actual approvals and payment confirmation or waiver. No automatic submission or external messages.
+Follow Guide/workflow.md. Run final ID once for exportable work. Resolve blockers and notes. Inspect rendered pages and links for readability, privacy and missing text. Link clean files for approval. Release only with exact revision approvals and payment or waiver. Never send or submit automatically.

@@ -13,12 +13,6 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from docx import Document
-from docx.opc.constants import RELATIONSHIP_TYPE as RT
-from docx.oxml import OxmlElement
-from docx.oxml.ns import qn
-from docx.shared import Mm, Pt, RGBColor
-
 from tools.pages import capture
 from tools.editing import audit, snapshot, suggest
 from tools.filing import homes, file_pack, component
@@ -306,105 +300,10 @@ def inputs_cached(folder):
     return tuple(inputs(folder))
 
 
-def paper(title, status):
-    doc = Document()
-    sec = doc.sections[0]
-    sec.page_width, sec.page_height = Mm(210), Mm(297)
-    sec.left_margin = sec.right_margin = Mm(23)
-    sec.top_margin = sec.bottom_margin = Mm(22)
-    normal = doc.styles["Normal"]
-    normal.font.name = "Cambria"
-    normal.font.size = Pt(11.5)
-    normal.paragraph_format.space_after = Pt(7)
-    normal.paragraph_format.line_spacing = 1.13
-    normal.paragraph_format.widow_control = True
-    for style, size, col in [("Title", 20, "18364B"), ("Heading 1", 12, "116762")]:
-        h = doc.styles[style]
-        h.font.name = "Calibri"
-        h.font.size = Pt(size)
-        h.font.bold = True
-        h.font.color.rgb = RGBColor.from_string(col)
-        h.paragraph_format.keep_with_next = True
-        h.paragraph_format.space_before = Pt(8)
-        h.paragraph_format.space_after = Pt(4)
-    if status:
-        run = sec.header.paragraphs[0].add_run(status)
-        run.bold = True
-        run.font.size = Pt(9)
-        run.font.color.rgb = RGBColor.from_string("A24117")
-    foot = sec.footer.paragraphs[0]
-    foot.alignment = 2
-    field = OxmlElement("w:fldSimple")
-    field.set(qn("w:instr"), "PAGE")
-    foot._p.append(field)
-    doc.add_heading(title, 0)
-    return doc
-
-
-def link(p, url):
-    target = OxmlElement("w:hyperlink")
-    target.set(qn("r:id"), p.part.relate_to(url, RT.HYPERLINK, is_external=True))
-    r = p.add_run(url)
-    r.font.size = Pt(10)
-    r.font.color.rgb = RGBColor.from_string("165A89")
-    r.underline = True
-    target.append(r._r)
-    p._p.append(target)
-
-
-def export(c, folder, out, status):
-    refs = {}
-    for i, d in enumerate(c["documents"], 1):
-        doc = paper(d["title"], status)
-        text = []
-        for j, p in enumerate(d["parts"], 1):
-            if p["heading"]:
-                doc.add_heading(p["heading"], 1)
-            for para in p["answer"].strip().splitlines():
-                if para.strip():
-                    doc.add_paragraph(para.strip())
-            text.append(p["answer"].strip())
-            for sid in p["sources"]:
-                s = c["sources"][sid]
-                if s["type"] != "public":
-                    continue
-                canonical = s["where"].strip().rstrip("/")
-                entry = refs.setdefault(canonical, {"source": s, "claims": {}})
-                use = f"{d['title']} · {p['heading'] or 'paragraph ' + str(j)}"
-                uses = entry["claims"].setdefault(s["fact"], [])
-                if use not in uses:
-                    uses.append(use)
-        stem = str(i) + "-" + d["kind"]
-        doc.save(out / (stem + ".docx"))
-        if not status and d["kind"] in FIELDS | {"commonapp"}:
-            for j, t in enumerate(text, 1):
-                (out / f"{stem}-{j}.txt").write_text(t)
-    if refs:
-        doc = paper("Supporting links", status)
-        for n, entry in enumerate(refs.values(), 1):
-            s = entry["source"]
-            doc.add_heading(f"Source {n}    /    Checked {s['date']}", 1)
-            for fact, uses in entry["claims"].items():
-                doc.add_paragraph(fact)
-                for use in uses:
-                    r = doc.add_paragraph().add_run(use)
-                    r.font.size = Pt(10)
-                    r.font.color.rgb = RGBColor.from_string("455962")
-            link(doc.add_paragraph(), s["where"])
-            if s.get("image"):
-                shape = doc.add_picture(
-                    str(folder / "public" / s["image"]), width=Mm(150)
-                )
-                if shape.height > Mm(180):
-                    shape.width = int(shape.width * Mm(180) / shape.height)
-                    shape.height = Mm(180)
-        doc.save(out / "Supporting links.docx")
-
-
 def review(folder, release=None, finish=False):
     inputs_cached.cache_clear()
     c = json.loads((folder / "case.json").read_text())
-    plan(folder, c)
+    plan(folder, c, quiet=True)
     manifest = dict(inputs_cached(folder))
     errors, notes, counts, ledger = validate(c, folder)
     errors.extend(audit(folder, c))
@@ -468,15 +367,19 @@ def review(folder, release=None, finish=False):
             else "DRAFT FOR REVIEW    /    " + rev
         )
     out.mkdir(exist_ok=not release, parents=True)
-    export(c, folder, out, status)
-    file_pack(folder, c, out, bool(release))
-    if not release:
-        (out / "reviewed-input.txt").write_text(rev)
-    print(out)
+    from tools.documents import export
+
+    ready = None
     if finish and not release:
         ready = folder / "final" / rev
         ready.mkdir(exist_ok=True, parents=True)
-        export(c, folder, ready, status if folder.name == "DEMO" else "")
+    export(c, folder, out, status, ready)
+    file_pack(folder, c, out, bool(release))
+    if not release:
+        (out / "reviewed-input.txt").write_text(rev)
+    if ready is None:
+        print(out)
+    if ready is not None:
         file_pack(folder, c, ready, True, ready=True)
         print("Final files for approval:", ready)
     return rev
