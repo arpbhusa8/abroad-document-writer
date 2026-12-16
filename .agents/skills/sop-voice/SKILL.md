@@ -1,14 +1,14 @@
 ---
 name: sop-voice
-description: "Use Humanizer on permitted student writing with a strict fact-preservation pass."
+description: "Review permitted student writing with Humanizer, Rephrasy and StealthHumanizer while preserving facts."
 ---
 
 # Voice
 
-Read Guide/voice.md and the student's own language sample. For permitted editing invoke Humanizer in embedded mode. Keep plain first person and the applicant's actual technical vocabulary. Replace stock claims with a verified experience only if the student provided one. Preserve uncertainty, tense and level of responsibility.
+Only edit when assistance is explicitly set to "editing permitted" and the recipient allows it. Skip Common App personal essays, UCAS, outlines, evidence, funding tables and all original-only or coaching-only work. Keep coaching private. Never upload drafts or promise a detector result.
 
-Compare original and edited claims, names, dates, figures and punctuation in official titles. Do not change UCAS originals or other restricted text. Keep coaching private. Never promise a detector result. Archive sections 3, 26 and 40.
-
-## Immediately after Humanizer
-
-Save the verified draft with before-edit ID before Humanizer. After Humanizer apply the bundled aigc-reduce English track for proofreading, protected facts and register. For this workflow, use the local scanner and fact comparison invoked by final ID. Review only relevant findings in working/edit-audit.json. Compare names, claims, dates, uncertainty and quotations. Restore lost facts and recheck. Keep the baseline until a genuine source change requires a new one. No report, score target, version survey or detector submission is needed. Skip both passes for original-only or coaching-only work.
+1. Read Guide/voice.md and the student's available language samples. Save the verified draft once with before-edit ID. Keep this baseline until a genuine source change.
+2. Invoke Humanizer in embedded mode. Keep plain first person, the applicant's technical vocabulary and the scope of their responsibilities.
+3. Apply Rephrasy's bundled humanize-ai-text skill to remove filler and repeated phrasing. Use only supplied experiences. Save the edits in case.json.
+4. Follow the bundled stealth-humanizer skill. Run suggest ID and review StealthHumanizer's local alternatives. Accept only changes that sound like the student and preserve meaning. Save accepted changes in case.json.
+5. Run final ID for the bundled aigc-reduce English checks. Inspect working/edit-audit.json. Compare claims, names, official titles, dates, figures, quotations, tense and uncertainty against the baseline. Restore lost facts and recheck.

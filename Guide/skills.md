@@ -10,6 +10,7 @@ Ask in plain language. Codex reads [sop-router](../.agents/skills/sop-router/SKI
 
 | Request | Command Codex runs for a new order | What gets checked together |
 | --- | --- | --- |
+| Common App first-year essay | `uv run desk.py new NP110 commonapp` | Prompt fit, personal detail, reflection, original voice and word count |
 | Australian GS, long SOP and spouse support letter | `uv run desk.py new NP101 gs --also sop partner --flags evidence` | Personal history, sponsors, travel plans, provider, earnings and benefits across the three narratives |
 | Australian provider questionnaire for a diploma pathway | `uv run desk.py new NP102 form --country AU --flags pathway funding` | Actual prompts, two sets of fees, transfer conditions and evidence |
 | New Zealand study plan and seven questions | `uv run desk.py new NP103 sop --country NZ --also form --flags funding` | Exact questions and year-by-year funding |
@@ -85,6 +86,7 @@ This fragment shows the additional fields only. If a different cited source says
 - [sop-source-research](../.agents/skills/sop-source-research/SKILL.md) · Research current public facts with Firecrawl while keeping private evidence out of searches.
 - [sop-study-gap](../.agents/skills/sop-study-gap/SKILL.md) · Explain gaps, overlaps and changes of field from original records.
 - [sop-uk-sop](../.agents/skills/sop-uk-sop/SKILL.md) · Handle direct UK university SOPs, taught courses and research degrees.
+- [sop-commonapp](../.agents/skills/sop-commonapp/SKILL.md) · Coach the first-year personal essay. Defaults to the US unless another destination is supplied.
 - [sop-uk-ucas](../.agents/skills/sop-uk-ucas/SKILL.md) · Coach a student on a UCAS undergraduate personal statement using the current three-question format.
 - [sop-us-sop](../.agents/skills/sop-us-sop/SKILL.md) · Support a US undergraduate essay or graduate SOP under its actual admissions prompt.
-- [sop-voice](../.agents/skills/sop-voice/SKILL.md) · Use Humanizer on permitted student writing with a strict fact-preservation pass.
+- [sop-voice](../.agents/skills/sop-voice/SKILL.md) · Review permitted writing with Humanizer, Rephrasy, StealthHumanizer and the aigc-reduce fact checks.

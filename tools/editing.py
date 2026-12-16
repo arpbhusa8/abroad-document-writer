@@ -1,6 +1,6 @@
 """Local English proofreading after Humanizer, using pinned upstream checks."""
 
-import json, runpy
+import json, runpy, subprocess
 from functools import cache
 from .routes import SKILLS
 
@@ -23,6 +23,37 @@ def snapshot(folder, c):
     print("Saved pre-Humanizer text for fact comparison.")
 
 
+def editable(c, document):
+    return c.get("assistance") == "editing permitted" and document["kind"] not in (
+        "commonapp", "ucas", "outline", "evidence", "funding"
+    )
+
+
+def suggest(folder, c):
+    parts = [
+        {"part": f"D{i}.{j}", "text": part["answer"]}
+        for i, document in enumerate(c["documents"], 1)
+        if editable(c, document)
+        for j, part in enumerate(document["parts"], 1)
+        if part["answer"].strip()
+    ]
+    if not parts:
+        return []
+    if not (folder / "working/before-edit.json").is_file():
+        raise ValueError("Save the verified draft with before-edit before editing.")
+    script = SKILLS / "stealth-humanizer/scripts/suggest.mjs"
+    try:
+        result = subprocess.run(
+            ["node", str(script)], input=json.dumps(parts), text=True,
+            capture_output=True, check=True, timeout=30,
+        )
+    except FileNotFoundError as exc:
+        raise ValueError("Install Node.js to run StealthHumanizer.") from exc
+    except subprocess.SubprocessError as exc:
+        raise ValueError("Local StealthHumanizer failed. The draft is unchanged.") from exc
+    return json.loads(result.stdout)
+
+
 def audit(folder, c):
     work = folder / "working"
     work.mkdir(exist_ok=True)
@@ -31,10 +62,7 @@ def audit(folder, c):
     errors = []
     reports = []
     for i, (d, parts) in enumerate(zip(c["documents"], bodies(c))):
-        if (
-            d["kind"] in ("ucas", "outline", "evidence", "funding")
-            or c["assistance"] != "editing permitted"
-        ):
+        if not editable(c, d):
             continue
         text = "\n\n".join(parts)
         if not text:

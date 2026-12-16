@@ -18,6 +18,18 @@ def case(destination, *kinds, flags=()):
 
 
 class Routes(unittest.TestCase):
+    def test_intake_rule_for_every_document_type(self):
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            for kind in KINDS:
+                with self.subTest(kind=kind):
+                    country = {"gs": "AU", "ucas": "UK"}.get(kind, "US")
+                    plan(Path(tmp), case(country, kind))
+                    text = (Path(tmp) / "working/skills.md").read_text()
+                    intro = text.split("## 1.", 1)[0]
+                    self.assertIn("Request missing compulsory documents together once", intro)
+                    self.assertIn("proceed without questions", intro)
+                    self.assertIn("Respect recipient authorship rules", intro)
+
     def test_destinations(self):
         for key, code in zip(
             [
@@ -83,6 +95,20 @@ class Routes(unittest.TestCase):
         self.assertIn("conflicting", review_rules(c)[0])
         c["sources"]["1"]["value"] = 0
         self.assertFalse(review_rules(c))
+
+    def test_commonapp(self):
+        c = case("US", "commonapp")
+        self.assertIn("commonapp", resolve(c))
+        self.assertNotIn("voice", resolve(c))
+        doc = c["documents"][0]
+        for count in (249, 250, 650, 651):
+            doc["parts"] = [{"answer": "word " * count}]
+            self.assertEqual(bool(review_rules(c)), count in (249, 651))
+        doc["parts"] = [{"answer": "word " * 300, "heading": "Question"}]
+        self.assertTrue(review_rules(c))
+        doc["parts"][0]["heading"] = ""
+        c["assistance"] = "editing permitted"
+        self.assertIn("student original", review_rules(c)[0])
 
     def test_ucas(self):
         c = case("UK", "ucas")

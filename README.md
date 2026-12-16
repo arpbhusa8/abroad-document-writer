@@ -2,7 +2,7 @@
 
 A Codex plugin for student applications from Nepal. It selects country and document skills, checks linked statements and prepares Word review packs.
 
-## Install all 48 skills together
+## Install all 51 skills together
 
 Clone the repository using the GitHub Code button or GitHub CLI. Private repositories require read access. From the root of the clone, run these commands in a terminal.
 
@@ -11,11 +11,15 @@ codex plugin marketplace add "$PWD"
 codex plugin add abroad-document-writer@abroad-document-writer
 ```
 
-Start a new Codex session in a private work folder and invoke `$sop-router`. For example, “Start NP101 for Sample Student, a UK MRes statement and research proposal.” The plugin includes the router, 40 specialist skills and [seven supporting skills](THIRD_PARTY.md). Installing the router file alone omits its dependencies. You can also open the full checkout as a Codex workspace without a separate plugin installation.
+Start a new Codex session in a private work folder and invoke `$sop-router`. For example, “Start NP101 for Sample Student, a UK MRes statement and research proposal.” The plugin includes the router, 41 specialist skills and [nine supporting skills](THIRD_PARTY.md). Installing the router file alone omits its dependencies. You can also open the full checkout as a Codex workspace without a separate plugin installation.
 
 Install [uv](https://docs.astral.sh/uv/) for document processing. The first desk command resolves Python packages. English OCR uses Tesseract. Public web research needs the Firecrawl CLI and your own account where required. Check `firecrawl --status` before research. Keep credentials and student records out of Git. Diagram Design and i-have-adhd are available on demand.
 
 Use a separate work folder for cases when running the installed plugin. Keep the clone for updates. Pull the latest changes and reinstall the plugin for updated snapshots. The local checkout commands below assume you are working directly in the clone.
+
+## Common App personal essay
+
+Run `uv run desk.py new NP110 commonapp` for [first-year essay coaching](.agents/skills/sop-commonapp/SKILL.md). Use existing notes or a student draft. The workflow returns private guidance on topic, prompt, structure and revision. A finished student original can be exported as Word and plain text.
 
 ## Compact workflow
 
@@ -27,7 +31,8 @@ Ask Codex to prepare the finished documents from the available evidence. It flag
 | `find NP101 'scholarship\|fee' --limit 800` | Return only relevant excerpts. Default 1,200 characters, maximum 4,000. |
 | `pages NP101 offer.docx --pages 1 3` | Return local screenshots for visual review. Use `--match tuition` instead to select pages by searchable text. |
 | `route NP101` | Show the short route. Add `--full` only when the complete instructions are needed. |
-| `before-edit NP101` | Snapshot the verified draft before Humanizer. Use the bundled aigc-reduce checks immediately after editing. |
+| `before-edit NP101` | Snapshot the verified draft before Humanizer. Apply Humanizer and Rephrasy’s local humanize-ai-text skill, then save case.json. |
+| `suggest NP101` | Review local StealthHumanizer alternatives with Node.js. Only changed parts appear. Save accepted edits yourself before the final aigc-reduce checks. |
 | `final NP101` | Check sources, length and protected facts, create the review pack and export clean files to Cases/NP101/final/REVISION for approval. |
 
 For just the top half of a page add `--region 0 0 100 50` to pages. The four percentage bounds are left, top, right and bottom. PDF rendering is local. Word previews use LibreOffice or macOS Quick Look with Brave or Playwright Chromium. Preview pagination can differ. Without a renderer inspect original records and local text. Screenshots also consume tokens when viewed. Reuse confirmed facts and avoid loading whole files. Clean files do not imply approval or submission. The English scanner is a proofreading aid and gives no Turnitin score.

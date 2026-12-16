@@ -34,6 +34,8 @@ In paragraph 2556 the phrase “after which” makes employment sound later than
 
 **Revision.** Keep the student's unaffected wording. Record the comment, edited passage and other facts the change touches. A campus change can invalidate housing, travel and unit options. Update the whole package and repeat the word count.
 
-## Final Humanizer pass
+## Final editing pass
+
+Follow [sop-voice](../.agents/skills/sop-voice/SKILL.md) for the sequence. After Humanizer, use [Rephrasy](../.agents/skills/humanize-ai-text/SKILL.md) for clarity and [StealthHumanizer](../.agents/skills/stealth-humanizer/SKILL.md) for local wording suggestions. Check accepted edits with aigc-reduce.
 
 Read the complete current draft and two short samples from the same student if available. Apply the installed [Humanizer skill](https://github.com/blader/humanizer) in embedded mode. Cut stock contrasts, polished slogans, generic praise, repeated openers and closers, and chat residue. Prefer ordinary punctuation. Vary the rhythm only where the thought changes. Keep official names intact. Compare every change against the source, including numbers, dates, names, agency, chronology and uncertainty. Read it aloud. Ask the student which line they would never say and fix the meaning with them. Where only coaching is allowed, give the student questions and feedback only.

@@ -12,6 +12,7 @@ LABELS = {
     "proposal": "Research Proposal",
     "research": "Research Statement",
     "motivation": "Motivation Letter",
+    "commonapp": "Common App",
     "ucas": "UCAS",
     "relationship": "Relationship Story",
     "funding": "Funding Plan",

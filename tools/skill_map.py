@@ -116,7 +116,7 @@ def panel(n, region, title, groups, caption, heads):
             f'<line x1="{x + 20}" y1="292" x2="{x + 240}" y2="292" stroke="#b7c3d4"/>'
         )
         for k, name in enumerate(items):
-            txt(x + 20, 328 + 34 * k, name, "skill")
+            txt(x + 20, 322 + (26 if len(items) > 6 else 34) * k, name, "skill")
         a.append("</g>")
     txt(48, 600, "CHECK BEFORE RELEASE" if n < 10 else "MANUAL STEP", "mono")
     txt(48, 640, caption, "body")
@@ -149,9 +149,9 @@ def panels():
         if not groups[2]:
             groups[2] = ["Student original", "Feedback only"]
         if "voice" in names:
-            groups[2][1:1] = ["+ Humanizer", "+ aigc-reduce"]
+            groups[2][1:1] = ["+ Humanizer", "+ Rephrasy", "+ StealthHumanizer", "+ aigc-reduce"]
         groups[3].append("Final for approval" if "ucas" not in docs else "Student text only")
-        assert max(map(len, groups)) <= 6
+        assert max(map(len, groups)) <= 8
         yield panel(
             n,
             region,

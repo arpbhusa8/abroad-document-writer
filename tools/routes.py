@@ -41,6 +41,7 @@ KINDS = {
     "interview": "interview",
     "ambassador": "ambassador",
     "relationship": "relationship-story",
+    "commonapp": "commonapp",
     "ucas": "uk-ucas",
     "plan": "short-plan",
     "funding": "funding-plan",
@@ -64,12 +65,28 @@ RESEARCH = {"proposal", "research"}
 FAMILY = {"partner", "relationship"}
 
 
+INTAKE_RULE = (
+    "At intake, check supplied client records and confirmed permissions first. "
+    "Request missing compulsory documents together once, explaining why each is required. "
+    "Include only essential unresolved facts, conflicts or permissions. "
+    "If nothing compulsory is missing, proceed without questions. "
+    "Prepare every permitted document from supplied facts without inventing details. "
+    "Optional records and submission-only attachments never delay writing. "
+    "Treat later requests for examples as internal checks unless compulsory. "
+    "Respect recipient authorship rules."
+)
+
+
 def preflight(kinds, destination=""):
     warnings = []
     for k in kinds:
         if k not in KINDS:
             warnings.append(
                 f"{k}: no drafting directive. Continue supported work separately."
+            )
+        elif k == "commonapp":
+            warnings.append(
+                "Common App supports coaching and formatting the student's own essay only."
             )
         elif k == "ucas":
             warnings.append(
@@ -97,6 +114,7 @@ def preflight(kinds, destination=""):
             else "Requested document types have drafting instructions."
         )
     )
+    print(INTAKE_RULE)
     return warnings
 
 
@@ -161,7 +179,7 @@ def resolve(c):
     ):
         if kind != "evidence":
             steps.append(KINDS[kind] or code + "-sop")
-    if ks - {"ucas", "evidence", "funding"}:
+    if ks - {"commonapp", "ucas", "evidence", "funding"}:
         steps += ["voice"]
     if ks & FAMILY or "partner" in flags:
         steps += ["family-link"]
@@ -189,15 +207,12 @@ def plan(folder, c, full=False):
     names = resolve(c)
     body = [
         "# Skills for this case",
+        INTAKE_RULE,
         "Apply these instructions in order within Guide/workflow.md. No approvals are inferred.",
     ]
     for i, name in enumerate(names, 1):
         text = (SKILLS / ("sop-" + name) / "SKILL.md").read_text()
         body.append(f"## {i}. sop-{name}\n\n" + text.split("---", 2)[2].strip())
-        if name == "voice":
-            body.append(
-                "### Immediately after Humanizer · aigc-reduce\nApply the bundled aigc-reduce English proofreading and protected-fact checks only. Use working/edit-audit.json from review. Never require a detector report or modify original-only submissions."
-            )
     work = folder / "working"
     work.mkdir(exist_ok=True)
     content = "\n\n".join(body) + "\n"
@@ -207,7 +222,7 @@ def plan(folder, c, full=False):
         if full
         else "Skills in working/skills.md: "
         + " → ".join(
-            "voice (Humanizer → aigc-reduce)" if n == "voice" else n for n in names
+            "voice (Humanizer → Rephrasy → StealthHumanizer → aigc-reduce)" if n == "voice" else n for n in names
         )
     )
     return names
@@ -220,6 +235,14 @@ def review_rules(c):
     resolve(c)
     shared = {}
     for i, d in enumerate(c["documents"], 1):
+        if d["kind"] == "commonapp":
+            if c.get("assistance") != "student original":
+                errors.append("Use student original for Common App. Keep coaching separate.")
+            parts = d["parts"]
+            if len(parts) != 1 or parts[0].get("heading", "").strip():
+                errors.append("Common App needs one essay without a prompt heading.")
+            elif not 250 <= len(parts[0]["answer"].split()) <= 650:
+                errors.append("Common App personal essay requires 250 to 650 words.")
         if d["kind"] == "ucas":
             answers = [p["answer"].strip() for p in d["parts"]]
             if (

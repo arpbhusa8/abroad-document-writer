@@ -2,13 +2,14 @@
 
 Use one copy per application. Tick what you have seen. For anything else write “pending”, “does not apply” or “student to confirm”. A missing record leaves a question open. This is a writing checklist. Use the actual institution or government checklist to determine which attachments to submit.
 
-## Message for the student
+## First-stage decision for every document type
 
-Namaste hajur, kun country, university, course ra intake ko lagi apply gardai hunuhunchha? GS ko questions wa SOP ko guideline, word limit ra deadline pani pathaidinus na. Offer letter aayeko chha bhane latest copy, natra course ko link pathaidinus. Academic documents, CV, kaam gareko chha bhane experience letter ra English test ko result pani chahinchha.
+Read the named client’s authorized inputs and existing answers first. Use the checklist below internally. Do not send it as a questionnaire.
 
-Hajur lai yo course padhna man lageko kunai euta ghatana wa kaam ko barema aafnai sabdama bhannus na. Nepali mai bhanda pani hunchha. Padhai sakepachi kasto kaam garna man chha? Paila ko SOP sachyaune ho bhane purano file ra aayeko comment pani pathaidinus.
-
-Visa ko lagi financial details chahine bhaye kasle kun kharcha behornu hunchha bhanera khulaidinus. Kun kagaj chahinchha ma chhuttai bhanchhu. Personal documents surakshit tarikale matra share garnuhola.
+- Check actual requirements for each requested output. Count an accepted equivalent as present. Separate a compulsory submission attachment from a record essential to writing.
+- If something compulsory is missing, send one concise request naming each missing item, its purpose and the affected document. Include any unresolved consent or essential conflict. Never ask twice for something already supplied or confirmed.
+- Otherwise proceed directly to the best complete permitted files. Omit unsupported optional details. Do not require an anecdote, interview, score report or voice sample merely to enrich a draft.
+- Continue independent work immediately. Prepare the writing even when a submission-only attachment is outstanding. Keep pending items private and respect authorship limits.
 
 ## First conversation
 

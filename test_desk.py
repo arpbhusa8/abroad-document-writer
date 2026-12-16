@@ -140,6 +140,59 @@ class TestDesk(unittest.TestCase):
         self.assertLess(text.index("sop-voice"), text.index("aigc-reduce"))
         self.assertLess(text.index("aigc-reduce"), text.index("sop-review"))
 
+    def test_commonapp_export(self):
+        folder = self.f.parent / "CA01"
+        desk.new(folder, "commonapp")
+        path = folder / "case.json"
+        c = json.loads(path.read_text())
+        self.assertEqual(c["destination"], "United States")
+        c.update(brief="Personal essay, open topic", assistance="student original")
+        c["checks"] = self.c["checks"]
+        essay = " ".join(["practice"] * 125) + "\n\n" + " ".join(["reflection"] * 125)
+        (folder / "input/original.txt").write_text(essay)
+        desk.read(folder)
+        c["sources"] = {"R": dict(type="record", where="input/original.txt#1",
+                                 fact=essay, checked=True)}
+        c["documents"][0]["parts"][0].update(answer=essay, sources=["R"])
+        path.write_text(json.dumps(c))
+        note = folder / "working/commonapp-feedback.md"
+        note.write_text("Private coaching")
+        home = desk.homes(folder, c, "Fictional")["commonapp"]
+        rev = desk.review(folder, finish=True)
+        pack = home / "Output" / "Ready for approval" / rev
+        self.assertEqual((pack / "1-commonapp-1.txt").read_text(), essay)
+        self.assertEqual(len(list(pack.iterdir())), 2)
+        with ZipFile(pack / "1-commonapp.docx") as doc:
+            body = doc.read("word/document.xml")
+            self.assertNotIn(b"Private coaching", body)
+            self.assertIn(b"reflection", body)
+
+    def test_voice_skills(self):
+        desk.plan(self.f, self.c)
+        plan = (self.f / "working/skills.md").read_text().split("# Voice", 1)[1]
+        steps = ["Humanizer", "humanize-ai-text", "stealth-humanizer", "aigc-reduce"]
+        positions = [plan.index(step) for step in steps]
+        self.assertEqual(positions, sorted(positions))
+        for name in steps[1:3]:
+            skill = desk.BASE / ".agents/skills" / name
+            self.assertIn(f"name: {name}", (skill / "SKILL.md").read_text())
+
+    def test_suggest(self):
+        self.parts[0]["answer"] = "I utilize 12 tools."
+        with self.assertRaises(ValueError):
+            desk.suggest(self.f, self.c)
+        desk.snapshot(self.f, self.c)
+        for kind in ("commonapp", "ucas", "outline", "evidence", "funding"):
+            self.c["documents"].append({"kind": kind, "parts": self.parts})
+        self.assertEqual(
+            desk.suggest(self.f, self.c),
+            [{"part": "D1.1", "suggestion": "I use 12 tools."}],
+        )
+        self.assertEqual(self.parts[0]["answer"], "I utilize 12 tools.")
+        for mode in ("student original", ""):
+            self.c["assistance"] = mode
+            self.assertEqual(desk.suggest(self.f, self.c), [])
+
     def test_length(self):
         self.parts[0].update(max_words=200, answer="word " * 149 + "\nmore words")
         self.blocked("got 151")

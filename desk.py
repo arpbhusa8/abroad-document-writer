@@ -20,7 +20,7 @@ from docx.oxml.ns import qn
 from docx.shared import Mm, Pt, RGBColor
 
 from tools.pages import capture
-from tools.editing import audit, snapshot
+from tools.editing import audit, snapshot, suggest
 from tools.routes import preflight
 from tools.filing import homes, file_pack, component
 from tools.read_files import inputs, read, excerpts
@@ -84,7 +84,10 @@ def new(folder, kind, destination="", also=(), flags=(), client=None):
         component(client)
     kinds = [kind, *also]
     destination = destination or (
-        "Australia" if "gs" in kinds else "United Kingdom" if "ucas" in kinds else ""
+        "Australia" if "gs" in kinds
+        else "United Kingdom" if "ucas" in kinds
+        else "United States" if "commonapp" in kinds
+        else ""
     )
     code = country(destination)
     destination = COUNTRIES.get(code, (destination,))[0]
@@ -93,7 +96,7 @@ def new(folder, kind, destination="", also=(), flags=(), client=None):
         headings = TOPICS if k == "gs" else [""] * (3 if k == "ucas" else 1)
         return {
             "kind": k,
-            "title": "Genuine Student" if k == "gs" else "",
+            "title": {"gs": "Genuine Student", "commonapp": "Common App Personal Essay"}.get(k, ""),
             "max_words": None,
             "max_chars": None,
             "parts": [section(t) for t in headings],
@@ -370,7 +373,7 @@ def export(c, folder, out, status):
                     uses.append(use)
         stem = str(i) + "-" + d["kind"]
         doc.save(out / (stem + ".docx"))
-        if not status and d["kind"] in FIELDS:
+        if not status and d["kind"] in FIELDS | {"commonapp"}:
             for j, t in enumerate(text, 1):
                 (out / f"{stem}-{j}.txt").write_text(t)
     if refs:
@@ -493,6 +496,7 @@ def main():
         "find",
         "pages",
         "before-edit",
+        "suggest",
         "route",
         "review",
         "final",
@@ -569,6 +573,9 @@ def main():
             print(excerpts(folder, args.query, args.limit))
         elif args.action == "before-edit":
             snapshot(folder, json.loads((folder / "case.json").read_text()))
+        elif args.action == "suggest":
+            suggestions = suggest(folder, json.loads((folder / "case.json").read_text()))
+            print(json.dumps(suggestions, ensure_ascii=False, indent=2))
         elif args.action == "pages":
             files = dict(inputs(folder))
             name = args.file if args.file.startswith("input/") else "input/" + args.file
