@@ -140,6 +140,48 @@ class TestDesk(unittest.TestCase):
         self.assertLess(text.index("sop-voice"), text.index("aigc-reduce"))
         self.assertLess(text.index("aigc-reduce"), text.index("sop-review"))
 
+    def test_auto_opt_in(self):
+        folder = self.f.parent / "AUTO"
+        desk.new(folder, "gs", auto=True)
+        plan = folder / "working/skills.md"
+        self.assertIn("## Auto mode", plan.read_text())
+        self.assertNotIn("## Auto mode", (self.f / "working/skills.md").read_text())
+        desk.auto_mode(folder, enabled=False)
+        self.assertNotIn("## Auto mode", plan.read_text())
+        self.assertNotIn("auto", json.loads((folder / "case.json").read_text()))
+        desk.auto_mode(folder)
+        self.assertIn("## Auto mode", plan.read_text())
+        self.assertFalse((folder / "final").exists())
+
+    def test_auto_only_preparation_blocks(self):
+        doc = self.c["documents"][0]
+        doc["needs"] = [
+            dict(stage="optional", item="Voice sample"),
+            dict(stage="submission", item="Photo"),
+            dict(stage="preparation", item="Start date", reason="Offers disagree"),
+        ]
+        case = self.f / "case.json"
+        case.write_text(json.dumps(self.c))
+        desk.auto_mode(self.f)
+        active = json.loads(case.read_text())
+        self.assertTrue(active["auto"])
+        self.assertFalse((self.f / "final").exists())
+        with self.assertRaises(SystemExit):
+            desk.review(self.f, finish=True)
+        report = (self.f / "QA.txt").read_text()
+        self.assertIn("Offers disagree", report)
+        self.assertNotIn("Voice sample", report)
+        self.assertNotIn("Photo", report)
+        active["documents"][0]["needs"].pop()
+        case.write_text(json.dumps(active))
+        rev = desk.auto_mode(self.f)
+        self.assertTrue((self.f / "final" / rev / "1-gs.docx").exists())
+        self.assertFalse((self.f / "delivery").exists())
+        self.record.write_text("Updated evidence")
+        self.assertIsNone(desk.auto_mode(self.f))
+        self.assertFalse(any(json.loads(case.read_text())["checks"].values()))
+        self.assertEqual(len(list((self.f / "final").iterdir())), 1)
+
     def test_commonapp_export(self):
         folder = self.f.parent / "CA01"
         desk.new(folder, "commonapp")

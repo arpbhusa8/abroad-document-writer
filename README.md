@@ -17,6 +17,18 @@ Install [uv](https://docs.astral.sh/uv/) for document processing. The first desk
 
 Use a separate work folder for cases when running the installed plugin. Keep the clone for updates. Pull the latest changes and reinstall the plugin for updated snapshots. The local checkout commands below assume you are working directly in the clone.
 
+## Auto mode
+
+Say **“Auto mode. Prepare the Australian GS for NP101 from the supplied records.”** Codex checks the actual questions and reads existing evidence before asking for anything. It accepts equivalent records, skips optional and submission-only attachments, and requests unresolved essentials together. It continues directly to permitted files for approval when ready. Common App and UCAS retain their student-authorship rules.
+
+| Command after `uv run desk.py` | Purpose |
+| --- | --- |
+| `new NP101 gs --auto` | Start a case with compulsory-only intake. |
+| `auto NP101` | Enable or resume this case, index inputs and refresh the writing instructions. Export a complete checked draft when ready. |
+| `auto NP101 --off` | Restore standard routing for this case. |
+
+The setting persists per case. Codex assesses evidence, researches requirements and writes in the conversation. The CLI alone cannot draft from raw files. Auto mode never grants permission, releases files or submits an application.
+
 ## Common App personal essay
 
 Run `uv run desk.py new NP110 commonapp` for [first-year essay coaching](.agents/skills/sop-commonapp/SKILL.md). Use existing notes or a student draft. The workflow returns private guidance on topic, prompt, structure and revision. A finished student original can be exported as Word and plain text.

@@ -21,7 +21,6 @@ from docx.shared import Mm, Pt, RGBColor
 
 from tools.pages import capture
 from tools.editing import audit, snapshot, suggest
-from tools.routes import preflight
 from tools.filing import homes, file_pack, component
 from tools.read_files import inputs, read, excerpts
 from tools.routes import (
@@ -31,6 +30,8 @@ from tools.routes import (
     KINDS,
     country,
     plan,
+    preflight,
+    preparation_gaps,
     resolve,
     review_rules,
 )
@@ -79,7 +80,7 @@ def section(label=""):
     }
 
 
-def new(folder, kind, destination="", also=(), flags=(), client=None):
+def new(folder, kind, destination="", also=(), flags=(), client=None, *, auto=False):
     if client is not None:
         component(client)
     kinds = [kind, *also]
@@ -125,6 +126,8 @@ def new(folder, kind, destination="", also=(), flags=(), client=None):
         "sources": {},
         "documents": [blank(k) for k in kinds],
     }
+    if auto:
+        obj["auto"] = True
     (folder / "case.json").write_text(json.dumps(obj, indent=2))
     (folder / "intake.md").write_text((BASE / "Guide" / "intake.md").read_text())
     if client:
@@ -479,6 +482,40 @@ def review(folder, release=None, finish=False):
     return rev
 
 
+def auto_mode(folder, enabled=True):
+    path = folder / "case.json"
+    if path.is_symlink():
+        raise ValueError("Use a local case file.")
+    c = json.loads(path.read_text())
+    preflight([d["kind"] for d in c["documents"]], c["destination"])
+    resolve(c)
+    if (c.get("auto") is True) != enabled:
+        if enabled:
+            c["auto"] = True
+        else:
+            c.pop("auto", None)
+        temp = folder / "case.json.auto.tmp"
+        with temp.open("x") as f:
+            json.dump(c, f, ensure_ascii=False, indent=2)
+        temp.replace(path)
+    if enabled:
+        read(folder)
+        # Changed inputs invalidate the checks and source confirmations on disk.
+        c = json.loads(path.read_text())
+        if (
+            c["documents"]
+            and all(c["checks"].get(k) is True for k in CHECKS)
+            and not c["issues"]
+            and not preparation_gaps(c)
+            and all(
+                d["parts"] and all(p["answer"].strip() for p in d["parts"])
+                for d in c["documents"]
+            )
+        ):
+            return review(folder, finish=True)
+    plan(folder, c)
+
+
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
@@ -491,6 +528,7 @@ def main():
     sub = parser.add_subparsers(dest="action", required=True)
     for op in [
         "new",
+        "auto",
         "organize",
         "read",
         "find",
@@ -522,7 +560,10 @@ def main():
             )
         if op in ("new", "organize"):
             cmd.add_argument("--client")
+        if op == "auto":
+            cmd.add_argument("--off", action="store_true", help="Restore standard routing")
         if op == "new":
+            cmd.add_argument("--auto", action="store_true", help="Use compulsory-only intake")
             cmd.add_argument("kind")
             cmd.add_argument("--country", default="")
             cmd.add_argument("--also", nargs="+", default=[])
@@ -566,7 +607,12 @@ def main():
         parser.error("Use local case folders.")
     try:
         if args.action == "new":
-            new(folder, args.kind, args.country, args.also, args.flags, args.client)
+            new(
+                folder, args.kind, args.country, args.also, args.flags, args.client,
+                auto=args.auto,
+            )
+        elif args.action == "auto":
+            auto_mode(folder, enabled=not args.off)
         elif args.action == "organize":
             homes(folder, json.loads((folder / "case.json").read_text()), args.client)
         elif args.action == "find":

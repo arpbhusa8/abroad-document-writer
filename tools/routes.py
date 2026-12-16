@@ -77,6 +77,53 @@ INTAKE_RULE = (
 )
 
 
+AUTO_RULE = """## Auto mode
+
+Prepare the requested outputs now. Use the minimum evidence needed to write each one.
+Identify the reader, task and prompt from the request and authorized records. Verify
+public instructions yourself. Choose the structure and tone. Treat checklists and
+specialist requests for examples as internal guidance. Never send a questionnaire.
+Accept confirmed answers or equivalent records where allowed. Request a specific
+file only when the recipient requires that file for preparation or no equivalent
+can establish an essential fact. Omit unsupported optional claims. Ignore missing
+submission-only attachments for writing. Never assume consent or authorship.
+
+For each document, update needs in case.json with outstanding preparation gaps only.
+Each entry has stage "preparation", item and reason. Resolve entries when evidence
+arrives. Refresh with route ID before asking. Use one short request for all remaining
+essentials, naming the affected outputs. Never repeat a request already answered.
+If none remain, skip intake questions. Complete independent work now, recording
+blocked outputs privately outside the active export. Preserve coaching restrictions.
+Draft, check and run final ID for permitted work. Return files for approval.
+Never release, send or submit automatically."""
+
+
+def preparation_gaps(c):
+    """Group unresolved writing requirements across outputs, preserving case order."""
+    if c.get("auto") is not True:
+        return []
+    gaps = {}
+    for i, doc in enumerate(c["documents"], 1):
+        for need in doc.get("needs", []):
+            if not isinstance(need, dict) or need.get("stage") not in (
+                "preparation", "optional", "submission"
+            ):
+                raise ValueError(f"D{i} needs a valid requirement stage.")
+            if need["stage"] != "preparation":
+                continue
+            if not all(
+                isinstance(need.get(k), str) and need[k].strip()
+                for k in ("item", "reason")
+            ):
+                raise ValueError(f"D{i} needs an item and reason for preparation.")
+            item = " ".join(need["item"].split())
+            _, reasons = gaps.setdefault(item.casefold(), (item, []))
+            reason = f"D{i} {doc['kind']} — {need['reason'].strip()}"
+            if reason not in reasons:
+                reasons.append(reason)
+    return [f"{item} ({', '.join(reasons)})" for item, reasons in gaps.values()]
+
+
 def preflight(kinds, destination=""):
     warnings = []
     for k in kinds:
@@ -210,6 +257,8 @@ def plan(folder, c, full=False):
         INTAKE_RULE,
         "Apply these instructions in order within Guide/workflow.md. No approvals are inferred.",
     ]
+    if c.get("auto") is True:
+        body.append(AUTO_RULE)
     for i, name in enumerate(names, 1):
         text = (SKILLS / ("sop-" + name) / "SKILL.md").read_text()
         body.append(f"## {i}. sop-{name}\n\n" + text.split("---", 2)[2].strip())
@@ -225,11 +274,18 @@ def plan(folder, c, full=False):
             "voice (Humanizer → Rephrasy → StealthHumanizer → aigc-reduce)" if n == "voice" else n for n in names
         )
     )
+    if c.get("auto") is True:
+        print("Auto mode enabled. Apply working/skills.md.")
+        gaps = preparation_gaps(c)
+        if gaps:
+            print("Outstanding preparation needs to verify:")
+            for gap in gaps:
+                print("- " + gap)
     return names
 
 
 def review_rules(c):
-    errors = []
+    errors = preparation_gaps(c)
     if not c["documents"]:
         return errors
     resolve(c)

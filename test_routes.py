@@ -96,6 +96,17 @@ class Routes(unittest.TestCase):
         c["sources"]["1"]["value"] = 0
         self.assertFalse(review_rules(c))
 
+    def test_auto_groups_shared_needs(self):
+        c = case("US", "sop", "cover")
+        for d in c["documents"]:
+            d["needs"] = [dict(stage="preparation", item="Course", reason="Two offers")]
+        self.assertFalse(review_rules(c))
+        c["auto"] = True
+        self.assertEqual(review_rules(c), ["Course (D1 sop — Two offers, D2 cover — Two offers)"])
+        c["documents"][0]["needs"][0]["stage"] = "unknown"
+        with self.assertRaises(ValueError):
+            review_rules(c)
+
     def test_commonapp(self):
         c = case("US", "commonapp")
         self.assertIn("commonapp", resolve(c))
