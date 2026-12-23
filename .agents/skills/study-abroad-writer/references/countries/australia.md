@@ -1,0 +1,29 @@
+# Australia
+
+Use the current [Genuine Student requirement](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500/genuine-student-requirement), [Student visa](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500) and [CRICOS](https://cricos.education.gov.au/). Verify the actual form and limits. The Home Affairs GS form generally allows 150 words per response and prefers native answers. Provider questions may differ. A long supporting SOP has its own format. Use the current family eligibility rules, including [family members](https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-student-visa-application-rules-500-590/family-members), before preparing dependent material. Check the current [financial capacity instrument](https://www.legislation.gov.au/F2019L01366/latest/text).
+
+## GS
+
+Source models are thINGS and numbered GS/provider samples. Work from the actual four questions and an additional study-history question when applicable. Keep each field in the requested word range; some corpus prompts ask 145–150 and others 135–145. Do not pad or exceed the official limit.
+
+1. Name, permanent home, family and community, actual education/current work with duties, exact income and sources, loan or savings and property separately. Give factual context in connected first-person sentences.
+2. Why the intended course, options in Nepal and other destinations, relevant Australian alternatives, chosen university, intake, length, subject/credit count, accreditation, placements, scholarship/net fee, living plan and course responsibilities. Choose the strongest verified details for the limit and explain the decision the applicant can defend. Where relevant, use a compact fact about Australia’s [ESOS framework](https://www.education.gov.au/esos-framework) and [Tuition Protection Service](https://www.education.gov.au/tps) to explain a genuine student-protection reason. Quote a practical weekly rent option or range, attribute the source and distinguish it from a confirmed arrangement.
+3. Explain the new skill, concrete task, relevant Nepal employers and roles, actual salary or attributed market benchmarks and how the student wants to progress. Keep actual career intentions and legal eligibility conditional.
+4. Other material history, commitments, genuine return or future intentions, preparation and visa responsibilities. Give actual refusal or travel information when confirmed. Do not invent a no-refusal declaration.
+5. For the additional question give arrival, every provider, course, actual study results, breaks/withdrawal, credit and reason for each change. Keep past and intended study distinct and reconcile dates.
+
+## Long visa SOP
+
+Follow samples 7–8, 47, 64, 66 and the user's reference statement. Opening with purpose/course/intake, FAMILY BACKGROUND, EDUCATIONAL BACKGROUND (career ambition at end), GAP CLARIFICATION, reasons for Australia, local alternatives and other countries, city, provider, course, CAREER PLAN AFTER GRADUATION, visa responsibilities, incentives to return, financial declaration and conclusion. Adjust order to the closest reference. Explain the applicant's story in ordinary first-person prose; combine actual facts with personal reasoning. For country and provider comparisons cite specific curriculum and advantages. Give the other-country comparison its own topic where the exemplar does. Explain relevant national policy or student protection in plain words if it contributes to the choice. Verify the exact provider and course registration, and use TEQSA and CRICOS information where meaningful. Link citations to the actual sentence or use the grouped supporting-links convention. For career, named target employers, actual published pay and relevant duties in Australia and Nepal when genuinely part of the plan. Be specific about skills transferred home. In funding use actual scholarship, net tuition, quoted costs, loan and sponsor income. Calculate the first-year estimate where possible, separate deposits from additional costs and check access and later years. The actual offer, CoE and insurance status control wording.
+
+## Dependent GS, SOP, spouse statements
+
+Use samples 1, 11–12, 65 and 67. Identify the speaker, exact form, actual pathway, date and applicable family eligibility. For a student with accompanying spouse preserve student GS voice, add spouse/family context once; for a dependent field answer the actual spouse question. For long dependent statements follow chronological relationship, marriage, practical everyday support, reason to join now, student programme, financial and housing arrangements, return commitments and respectful typed close. Address refusals by actual reason and evidence. Check both applications against dates and finances; never import a spouse's status from a sample. Historical subsequent entrant examples do not establish the current route.
+
+## Course change
+
+Follow samples 10 and 68. Begin with actual current status, prior study and course history, why experience led to the new direction, alternatives, new course progression, credits, remaining time, costs, intended career and compliance. Explain the real reason for changing rather than inventing a persuasive motive. Check [change-of-situation rules](https://immi.homeaffairs.gov.au/change-in-situation), current enrolment, release/withdrawal and visa requirements. Use required additional GS history, if applicable.
+
+## Research proposal
+
+Follow the expanded proposals (36–37, 41–42, 44, 81), current institution format and [research guidance](../documents/research-scholarship.md). Verify whether a proposal is required and when. For human research check [NHMRC ethics](https://www.nhmrc.gov.au/research-policy/ethics/national-statement-ethical-conduct-human-research).

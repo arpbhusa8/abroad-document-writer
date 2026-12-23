@@ -1,0 +1,4 @@
+interface:
+  display_name: "Study Abroad Writer"
+  short_description: "Draft and check SOPs, student visa letters and form answers"
+  default_prompt: "Use $study-abroad-writer to check my documents against the current official instructions and prepare the final submission in my usual style."

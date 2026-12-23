@@ -1,0 +1,15 @@
+# Category routing
+
+Read when classifying a request. Choose the recipient's actual requested document and speaker first, then destination and stage. A country alone cannot establish the document type. A generic "SOP" may be an admission essay, immigration statement or supporting letter. Use the prompt, recipient or surrounding verified case information to resolve it. Ask for a material missing distinction only when it cannot be resolved from the supplied material.
+
+## Primary and supporting outputs
+
+- **Country-specific admission SOP, motivation letter or student study plan:** match New Zealand, UK, USA, Canada, Germany, South Korea or Japan to the relevant country guide and SOP document guide. Verify exact destination-specific form, audience and route. For an unsupported destination use the other-country guide and the applicable document guide.
+- **Australia:** for the primary student GS form use Australian GS; for a course/provider change or additional onshore study use Australian course-change GS and the actual additional questions; for a family applicant use dependent SOP or dependent GS only if the named statement/form and current eligible pathway match. A student's GS with an accompanying spouse stays in the student's voice. Verify current family eligibility before any dependent workflow.
+- **Research proposal:** choose Australian or UK research proposal when the programme is in that country. For other destinations use the country guide and general research proposal reference. A request for a visa or academic SOP remains in that document's workflow even if the programme involves research.
+- **Explicit supporting documents:** use visa cover letter, supporting evidence, relationship statement, refusal explanation, financial sponsorship or scholarship motivation workflow when the recipient specifically requests that document or the user asks for it. For a normal SOP mentioning money, a spouse or prior refusal, use relevant evidence and document guidance within the primary workflow. Generate a distinct supporting document only when requested or mandated by the actual instructions.
+- **Combined request:** identify each requested output and use its workflow, sharing one factual case record and timeline. If the recipient's prescribed form already covers a topic, avoid duplicate attachments unless required.
+- **Review, audit or formatting-only:** identify the underlying document type, then honor that narrower scope; do not draft unrelated documents.
+- **Missing information:** inspect records and public sources first; ask once for material private facts/ambiguous prompts if unresolved, omit unsupported optional details, and complete independent work. Unconfirmed required facts or route eligibility mean the affected output remains provisional.
+
+The 19 category workflows are team visualization summaries of the matching country and document references; they are not separate executables. The assistant reads the relevant references, then follows the five tasks in SKILL.md.

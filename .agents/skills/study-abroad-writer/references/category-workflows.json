@@ -1,0 +1,306 @@
+[
+  {
+    "name": "Australian GS",
+    "country": "australia",
+    "document": "sop",
+    "inputs": [
+      "Actual ImmiAccount GS questions and limits",
+      "Offer, course, provider, campus and intake",
+      "Education, work, funding and family ties",
+      "Visa history and applicant career plans"
+    ],
+    "rules": "Check Home Affairs GS and subclass 500; include the extra study-history question when applicable. Verify CRICOS, curriculum and placement.",
+    "reconcile": "Match course facts, source amounts, loan stage, history and declared ties. Ask for a missing private question or inconsistent dates; research public course details independently.",
+    "draft": "Use the thINGS four-question rhythm: home circumstances/funding, comparisons/course/provider/living, career benefits and other history/ties. Follow actual answer lengths and conditional study history.",
+    "check": "Run check.py with the actual field limits (normally 150 words each for Home Affairs); verify every claim, no repeated answers, accurate funding and course details.",
+    "output": "Clean numbered GS answers in copy-ready TXT or DOCX; optional reading PDF; separate evidence index and unresolved note."
+  },
+  {
+    "name": "New Zealand SOP",
+    "country": "new-zealand",
+    "document": "sop",
+    "inputs": [
+      "Actual INZ questions or long SOP request",
+      "Offer, level, credits, campus and intake",
+      "Academic history, employment, refusals",
+      "Sponsor/guarantor, tuition, living and travel funds"
+    ],
+    "rules": "Check INZ genuine intentions, applicable visa and current funds instructions. Seven topics are a coverage guide unless the actual form asks seven answers.",
+    "reconcile": "Reconcile offer and timeline; map refusals to notices; separate sponsor, guarantor, loan proceeds and remaining costs by year. Ask for missing financial evidence or notice.",
+    "draft": "Connect prior study and work to course, New Zealand, provider, benefit, post-study plans and remaining costs. Match requested fields or continuous letter.",
+    "check": "Use actual form caps; verify fees and course papers, applicant's genuine intentions, chronology and financial coverage; inspect long SOP layout.",
+    "output": "Long first-person SOP DOCX/PDF or individual form answers; separate evidence and funding reconciliation as requested."
+  },
+  {
+    "name": "UK SOP",
+    "country": "united-kingdom",
+    "document": "sop",
+    "inputs": [
+      "Admission prompt, programme and intake",
+      "Qualifications, academic project and work history",
+      "Goals and reasons for UK/provider/course",
+      "Offer, language and route where relevant"
+    ],
+    "rules": "Check university/department instructions; distinguish UCAS, direct admission, pre-CAS and visa requirements. Verify modules, route and campus.",
+    "reconcile": "Match awarding institution, dates, experience and course requirements; confirm genuine goal if absent. Research public curriculum independently.",
+    "draft": "Follow the corpus long SOP sequence: introduction, academics/work, why abroad, UK, other countries, university, course, career and conclusion. Tailor to actual questions; separate MRes proposal.",
+    "check": "Apply recipient word/character rules, including actual UCAS constraints if relevant; verify course details, progression and applicant voice.",
+    "output": "University-specific SOP/personal statement in actual form or DOCX/PDF; separate proposal or visa document only if requested."
+  },
+  {
+    "name": "USA SOP",
+    "country": "united-states",
+    "document": "sop",
+    "inputs": [
+      "Graduate or undergraduate admission prompt",
+      "Academic and research record, CV, projects",
+      "Target degree, research interests and department",
+      "Career or academic goals; faculty fit if relevant"
+    ],
+    "rules": "Verify institution-specific statement prompt, deadline, word/page limits, programme and research groups. Distinguish SOP, personal history and visa documents.",
+    "reconcile": "Check applicant contribution, methods, outcomes, dates and research fit. Ask for missing authentic motivation or project details; avoid unconfirmed professor access.",
+    "draft": "Move from academic question and preparation to project evidence, intended research or learning, programme fit and professional goals. Answer each distinct prompt.",
+    "check": "Confirm programme, faculty and research status, exact length and voice; distinguish achievements from plans and avoid fabricated publications.",
+    "output": "Tailored admission SOP in the required upload format or portal field; separate personal history essay or research statement when requested."
+  },
+  {
+    "name": "Canada SOP",
+    "country": "canada",
+    "document": "sop",
+    "inputs": [
+      "Filing country, study permit prompt/checklist",
+      "LOA, programme, DLI and intake",
+      "Education, work and visa history",
+      "Fee, funds and realistic home career goals"
+    ],
+    "rules": "Check IRCC personalised checklist and local instructions; verify attestation/exemption if applicable and whether the study plan has a page cap.",
+    "reconcile": "Compare actual programme and prior level; calculate first-year accessible funds and later financing; confirm sponsor relationship and any refusal notice.",
+    "draft": "Explain chosen study programme, Canada and institution, education objective, progression, career benefit and permit responsibilities. Keep funding evidence separate as required.",
+    "check": "Apply local question/page limit; inspect one-page PDF when required; verify finances, dates, intake and applicable permit requirements.",
+    "output": "Study plan or letter of explanation in requested DOCX/PDF or form; supporting evidence index and unresolved finance note if needed."
+  },
+  {
+    "name": "Germany SOP",
+    "country": "germany",
+    "document": "sop",
+    "inputs": [
+      "University motivation or visa letter request",
+      "Programme and intake; prior degree/transcript",
+      "Thesis or fieldwork facts and future interests",
+      "Language, admission and funding evidence if relevant"
+    ],
+    "rules": "Check programme-specific motivation letter rules or competent German mission checklist. Verify ECTS, modules, language, date and signature requirements.",
+    "reconcile": "Identify thesis contribution, methods and results; match academic dates, module choices and target university. Ask for missing thesis facts or purpose.",
+    "draft": "Link academic or professional question to Germany, programme methods, specific modules and intended use. Use applicant voice and genuine goals.",
+    "check": "Apply actual length, language and signing requirements; verify faculty and modules; remove other university names and inspect final signature space.",
+    "output": "Programme-specific letter of motivation DOCX/PDF or prescribed form; separate visa or scholarship statement where requested."
+  },
+  {
+    "name": "South Korea SOP",
+    "country": "south-korea",
+    "document": "sop",
+    "inputs": [
+      "Exact school/programme, admission and intake",
+      "Academic and work timeline, language record",
+      "Scholarship, tuition and funding details",
+      "Actual study plan/SOP or mission cover prompt"
+    ],
+    "rules": "Check school and competent Korean mission instructions for D-2/D-4 route as applicable. Distinguish school study plan, long supporting SOP and required cover letter.",
+    "reconcile": "Verify degree change, delays and language evidence; reconcile scholarship scope, sponsor source, remaining costs and actual intake. Ask for unresolved private facts.",
+    "draft": "Explain academic transition and practical learning, course choice, study plan by stage, language preparation, funding and career progression as asked.",
+    "check": "Confirm programme and dates, scholarship terms, expenses, language and document format. Avoid claiming that a long SOP is universally required.",
+    "output": "School-specific study plan or long SOP DOCX/PDF; substantive or condensed mission cover letter according to actual instructions."
+  },
+  {
+    "name": "Australian dependent SOP",
+    "country": "australia",
+    "document": "partner-evidence",
+    "inputs": [
+      "Lodgement date, visa pathway and exemption",
+      "Both applicants' visa/course status and records",
+      "Relationship chronology, living/contact evidence",
+      "Funding, housing, plans and refusal notices"
+    ],
+    "rules": "Verify current Home Affairs family eligibility, including October 2026 changes and transitional rules. Identify the actual eligible route before drafting.",
+    "reconcile": "Compare relationship, engagement, marriage, visa lodgement, grant and departure dates; verify cohabitation, declaration history and sponsor access. Ask for missing notice or eligibility facts.",
+    "draft": "Use the dependent's own voice; explain genuine relationship, purpose, shared arrangements, expenses and future plans. Address each reported concern with dated records.",
+    "check": "Confirm route eligibility, speaker, actual conditions and evidence. Historical subsequent entrant letters remain historical; unresolved route is provisional.",
+    "output": "Dependent statement or specified family visa response; DOCX/PDF, relationship evidence index and separate clarification note."
+  },
+  {
+    "name": "Australian dependent GS",
+    "country": "australia",
+    "document": "partner-evidence",
+    "inputs": [
+      "Actual student/dependent questions and field limits",
+      "Both applicants' status, route and family eligibility",
+      "Marriage, household, work and study circumstances",
+      "Shared funding, housing and applicant intentions"
+    ],
+    "rules": "Check current subclass 500 family eligibility and exact form. Do not assume the primary student's four GS questions are the spouse's questions.",
+    "reconcile": "Distinguish student and dependent facts, current locations and visa records; verify household timeline and both travellers' costs. Ask for private spouse prompt or missing personal history.",
+    "draft": "For primary student use GS fields with shared circumstances once. For a separate dependent field, use spouse's own purpose and circumstances.",
+    "check": "Count each actual field with check.py, apply the verified cap, reconcile both accounts and flag unresolved eligibility or immigration history.",
+    "output": "Clean student GS answers and/or actual spouse response in separate files; provisional spouse example only when the prompt or facts are incomplete."
+  },
+  {
+    "name": "Australian course-change GS",
+    "country": "australia",
+    "document": "visa-explanations",
+    "inputs": [
+      "Original and new offer/CoE, visa history",
+      "Study arrival, providers, results, credits and dates",
+      "Actual reason for transfer, gaps and funding",
+      "Current form or provider review questions"
+    ],
+    "rules": "Check Home Affairs GS and applicable study change/visa conditions, CRICOS and provider rules. Verify whether extra study-history field applies.",
+    "reconcile": "Calculate intervals between documented study dates, distinguish authorised breaks, transfer and actual enrolment. Ask for missing original motive, status or contradictory gaps.",
+    "draft": "Explain existing study and outcome, reason discovered during study, alternatives, distinct remaining course, academic benefit and completion plan.",
+    "check": "Apply actual caps; check provider/credit dates, gap claims and course change evidence. Separate completed courses from intended study.",
+    "output": "Course-change GS answers, including required study history, or provider form; separate chronology and unresolved evidence note."
+  },
+  {
+    "name": "Australian research proposal",
+    "country": "australia",
+    "document": "research-scholarship",
+    "inputs": [
+      "Applicant research interests, CV and preparation",
+      "Institution, programme, exact proposal prompt",
+      "Research topic, possible sources and data access",
+      "Method preferences, timeline and ethics context"
+    ],
+    "rules": "Check course-stage proposal requirement, length, headings and research ethics process. Review current NHMRC guidance where human research applies.",
+    "reconcile": "Verify existing scholarship and applicant topic link; distinguish proposed sample/access from secured facts. Confirm scope, feasible recruitment and programme requirements.",
+    "draft": "Develop problem, gap, aims/questions, literature, method, sampling, analysis, limitations, ethics, timeline and contribution. Match each question to analysis.",
+    "check": "Check design/causality, sample justification, verified citations and institution length/format. No fabricated data, access or ethics approval.",
+    "output": "Admission proposal or candidature-stage outline in required DOCX/PDF; references, timeline or methods table as requested."
+  },
+  {
+    "name": "UK research proposal",
+    "country": "united-kingdom",
+    "document": "research-scholarship",
+    "inputs": [
+      "Applicant CV/academic and work background",
+      "MRes/ResM/PhD programme and exact outline",
+      "Proposed question, literature and methodology",
+      "Access, resources, ethics and preferences"
+    ],
+    "rules": "Check the institution-specific outline format and limit, e.g. Worcester's applicable guidance rather than a generic MRes cap. Verify supervision fit.",
+    "reconcile": "Confirm authentic link to research, setting and potential access. Verify prior studies and distinguish overlapping constructs. Ask if actual prompt is missing.",
+    "draft": "Develop research area, significant prior work, importance, motivation, approach and ethics in prescribed order. Keep research scope feasible.",
+    "check": "Check total and section limits, page count, research alignment, measurement, citations and conditional access. Inspect the final A4 outline.",
+    "output": "UK institution-specific research outline/proposal DOCX/PDF or actual form, with verified references and provisional items separately."
+  },
+  {
+    "name": "Visa cover letters",
+    "country": "applicable destination",
+    "document": "visa-explanations",
+    "inputs": [
+      "Exact mission/authority and visa route",
+      "Applicant identity, offer, intake and purpose",
+      "Fees, sponsor source and remaining expenses",
+      "Actual enclosure list and relevant history"
+    ],
+    "rules": "Read current mission checklist and specific cover-letter instructions. Determine whether a cover letter is required and what must be included.",
+    "reconcile": "Match identifiers, route, actual intake, funds and attached evidence. Ask for missing private details; verify originals, translations and authentication rules.",
+    "draft": "Use the corpus cover style: formal address, exact study purpose, personal academic progression, course rationale, expenses, sponsor, career/return plan and verified enclosures; condense duplicate material when accompanied by an SOP.",
+    "check": "Ensure letter agrees with SOP/form, amounts and dates; verify enclosures are actually supplied. Keep unverified claims outside the final letter.",
+    "output": "Addressed visa cover letter in the actual required format, editable DOCX and PDF when suitable."
+  },
+  {
+    "name": "Supporting evidence",
+    "country": "applicable destination",
+    "document": "partner-evidence",
+    "inputs": [
+      "Actual claims, answers and evidence request",
+      "Public source links or supporting exhibits",
+      "Issuer checklist and permitted attachment format",
+      "Private documents with readable page references"
+    ],
+    "rules": "Check the relevant issuer's required/optional evidence and upload conventions. Distinguish public factual citations from applicant exhibits.",
+    "reconcile": "Map each claim to the exact source passage or actual exhibit/page. Verify course, employer and salary specifics. Ask for missing mandatory exhibits; omit unsupported optional figures.",
+    "draft": "Prepare a concise numbered evidence index or requested table with claim, descriptive link, access date or exhibit locator. Deduplicate sources.",
+    "check": "Open public links, ensure exact claim support, dates and amounts; confirm actual attachment inclusion. Preserve signed source files and confidentiality.",
+    "output": "Separate evidence index or supporting document in requested DOCX/PDF/TXT; actual attachments remain separate and unchanged."
+  },
+  {
+    "name": "Relationship statements",
+    "country": "applicable destination",
+    "document": "partner-evidence",
+    "inputs": [
+      "Actual partner/dependent route and speaker",
+      "Relationship timeline, addresses and time apart",
+      "Marriage, travel, communication, photo exhibits",
+      "Shared costs, household, commitments and plans"
+    ],
+    "rules": "Check relevant partnership route, required forms, proof of cohabitation and prescribed declarations. Distinguish statement, formal form and photo album.",
+    "reconcile": "Cross-check both accounts, date of courtship vs registration, living together and separation, visa history and actual exhibits. Ask for material missing dates or media.",
+    "draft": "Use concrete applicant-confirmed memories, chronology, daily shared life, ongoing contact and future plans. Match events to actual evidence, not imagined images.",
+    "check": "Verify dates, speaker, durations, captions and linked evidence. Inspect photo layout/aspect ratio when supplied; avoid unrelated private details.",
+    "output": "Genuine relationship statement or prescribed form; dated evidence index/photo album if requested, DOCX/PDF when appropriate."
+  },
+  {
+    "name": "Visa refusal explanations",
+    "country": "applicable destination",
+    "document": "visa-explanations",
+    "inputs": [
+      "Full decision notice, date, grounds and reference",
+      "Previous submission and evidence",
+      "New/clarifying records and applicant account",
+      "Current route, deadline and reply instructions"
+    ],
+    "rules": "Check authority notice and applicable fresh application, response or appeal process. Verify actual deadlines and any professional advice needed.",
+    "reconcile": "Map each actual ground to previous evidence, accurate explanation, added evidence and unresolved gaps. Ask for missing notice or facts; attribute applicant recollection clearly.",
+    "draft": "Address concerns in decision order with factual replies, reasons and actual changes or clarifications. Cite specific exhibits; avoid pleading or promises.",
+    "check": "Verify all grounds, dates and new evidence, route and actual deadline. If notice cannot be obtained, mark the response provisional.",
+    "output": "Refusal explanation/response letter in required format, ground-by-ground evidence matrix if requested and separate unresolved items."
+  },
+  {
+    "name": "Financial sponsorship",
+    "country": "applicable destination",
+    "document": "partner-evidence",
+    "inputs": [
+      "Sponsor identity, relation and actual authorization",
+      "Offer, tuition, insurance, living/travel costs",
+      "Income source, statements, loan and restrictions",
+      "Coverage period, contribution and other supporters"
+    ],
+    "rules": "Check authority funding threshold, acceptable sources, sponsor/guarantor definition, form/signature and applicable exchange method.",
+    "reconcile": "Use a year-by-year budget; separate liquid cash, income, property and loan stage. Avoid double counting; calculate gaps and confirm access or sponsor commitment.",
+    "draft": "Use sponsor's own authorized undertaking or applicant financial narrative. State means, relationship, amount, duration, source and costs covered accurately.",
+    "check": "Recalculate totals and conversions; verify holding periods, accessibility, repayment and required evidence. Flag uncovered costs instead of asserting sufficiency.",
+    "output": "Sponsor undertaking or financial narrative, budget and supporting index as requested; prescribed form where required, signatures by sponsor."
+  },
+  {
+    "name": "Scholarship motivation letters",
+    "country": "applicable destination",
+    "document": "research-scholarship",
+    "inputs": [
+      "Exact award, eligibility and application prompt",
+      "Applicant academic/work record and achievements",
+      "Programme or project and career/community plan",
+      "Funding need and outcome evidence only if relevant"
+    ],
+    "rules": "Verify current funder call, criteria, funding scope, originality rules and each word/character limit. Identify merit, need, research or leadership award.",
+    "reconcile": "Map criteria to real applicant actions and outcomes; ask for missing personal achievements or intended impact. Confirm current award status; avoid invented hardship.",
+    "draft": "Answer each criterion using authentic examples, specific action and outcome, course fit and realistic future contribution. Explain funding need only when asked.",
+    "check": "Check eligibility and prompt coverage, exact limits, genuine evidence, permitted assistance and references. Do not imply the award is already granted.",
+    "output": "Scholarship motivation letter or portal essays in the funder's format; separate unresolved evidence note if needed."
+  },
+  {
+    "name": "Japan SOP",
+    "country": "japan",
+    "document": "sop",
+    "inputs": [
+      "Actual school admission or COE reason-for-study form",
+      "School, course, intake and teaching language",
+      "Academic/work record and Japanese study/test evidence",
+      "Sponsor, fees, payments and future progression"
+    ],
+    "rules": "Distinguish school essay, COE reason for study, research plan, financial support statement and embassy requirements. Verify actual format/language/character limits.",
+    "reconcile": "Check timeline, actual language-study hours and test result, sponsor funds and programme fit. Ask for missing school form, language evidence or sponsor facts.",
+    "draft": "Explain the concrete study purpose, why Japan, school/course, language preparation and realistic progression. Write in requested language and speaker.",
+    "check": "Use actual field limits including characters; reconcile COE/visa documents, intended level, costs and signatures. No blanket language threshold.",
+    "output": "School-specific SOP or reason-for-study form, research plan or separate financial statement only according to the actual request."
+  }
+]

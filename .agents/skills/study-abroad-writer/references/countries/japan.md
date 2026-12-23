@@ -1,0 +1,5 @@
+# Japan
+
+No completed Japanese SOP was identified in the user's corpus. Apply the user's general first-person style, actual school or COE form, and verified current requirements. Do not claim a Japan-specific exemplar. Check [Study in Japan immigration procedures](https://www.studyinjapan.go.jp/en/planning/immigration-procedures/), [MOFA student visa](https://www.mofa.go.jp/j_info/visit/visa/long/visa6.html) and [Nepal mission visa guidance](https://www.np.emb-japan.go.jp/itpr_en/visa.html).
+
+Use actual course, school, intake and language. Explain previous education/work and why Japan, and connect Japanese learning or specific degree modules with actual future direction. Reconcile attended language hours/test results, funding, sponsor and actual payments. For language school distinguish planned proficiency and admissions from completed achievements. Separate reason-for-study, research plan, financial support and COE forms. Follow requested language, character counts, signatures and format; do not impose a universal language threshold.
