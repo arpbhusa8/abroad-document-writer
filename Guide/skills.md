@@ -51,4 +51,4 @@ This fragment shows the additional fields only. If a different cited source says
 - [sop-router](../.agents/skills/sop-router/SKILL.md) — compatibility entry point for structured case handling.
 - [sop-assignment-scope](../.agents/skills/sop-assignment-scope/SKILL.md) — separate planning for coursework only.
 
-The route checklist retains the existing document kinds and flags. Its task labels are internal checks, not standalone writing skills. The default skill's country and document references control the prose and format. 
+The route checklist retains the existing document kinds and flags. Its task labels are internal checks, not standalone writing skills. The default skill's country and document references control the prose and format.
