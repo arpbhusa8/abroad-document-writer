@@ -1,6 +1,6 @@
 # Included skills
 
-The Codex plugin installs the workflow and the following local skill files together. The router selects specialists as needed. Third-party skills have explicit invocation settings to keep them from taking over unrelated requests. Their licences are included in their respective folders.
+The Codex plugin installs the workflow and the following local skill files together. The default study-abroad-writer skill selects its relevant references; the router creates the case checklist. The audited skill also includes its own Humanizer 5.0.2 reference and licence. Third-party skills have explicit invocation settings to keep them from taking over unrelated requests. Their licences are included in their respective folders.
 
 | Skill | Source | Licence |
 | --- | --- | --- |

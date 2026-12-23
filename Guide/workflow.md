@@ -6,7 +6,7 @@ The operator can say “Start NP001 for Australian GS. Read the files, ask for m
 
 ## Route the order
 
-Start with [the router](../.agents/skills/sop-router/SKILL.md) and [the skill catalogue](skills.md). Choose the kinds and flags for the actual request. After intake run `uv run desk.py route NP001` and apply the instructions printed by the command. The plan is regenerated in working/skills.md on creation, extraction and review. Only the agent applies the instructions. The Python tool selects skills and enforces structured checks.
+Start with [the default writing skill](../.agents/skills/study-abroad-writer/SKILL.md), [the router](../.agents/skills/sop-router/SKILL.md) and [the skill catalogue](skills.md). Choose the kinds and flags for the actual request. After intake run `uv run desk.py route NP001` and apply the instructions printed by the command. The plan is regenerated in working/skills.md on creation, extraction and review. Only the agent applies the instructions. The Python tool creates a task checklist and references within the default skill and enforces structured checks.
 
 ## 1. Prepare the case
 
@@ -16,7 +16,7 @@ Run `uv run desk.py read NP001`. Match each file to its extracted text through w
 
 ## 2. Decide what help is allowed
 
-Read [route guidance](rules.md) and [writing notes](voice.md). Save the recipient's own instructions in input, including live prompts, limits, extra questions and AI or third-party assistance rules. If coaching only, return feedback in a separate private note and leave the student's prose to them. If help is unclear, resolve it before generating submission text. Refer regulated advice as appropriate.
+Read [route guidance](rules.md) and [audited writing voice](../.agents/skills/study-abroad-writer/references/voice.md). Save the recipient's own instructions in input, including live prompts, limits, extra questions and AI or third-party assistance rules. If coaching only, return feedback in a separate private note and leave the student's prose to them. If help is unclear, resolve it before generating submission text. Refer regulated advice as appropriate.
 
 ## 3. Reconcile the file
 
@@ -28,7 +28,7 @@ For funding, list annual recurring income, available savings, borrowing, non-liq
 
 Use Firecrawl for public sources. Check the live recipient rules, provider handbook and campus for the exact intake. Compare real local alternatives where relevant. Verify a claimed award against the individual letter. Check salary by role, level, period and location. Prefer dated job ads with actual requirements. Separate career interest from a job offer. Never send names, IDs, private files, signed URLs, case text or search strings containing private facts to Firecrawl. Keep only public, checked, non-personal screenshots in public/. Remove source pages showing errors or irrelevant cohorts. A public link cannot prove a private fact.
 
-Follow voice.md. Map each answer to the exact question, then link its factual claims to sources. Preserve the applicant's own intentions. If rules permit editing, apply Humanizer, read the draft back against the originals and compare all documents. Save requested changes separately for revisions. If a client wants a preview, prepare a short redacted excerpt separately and inspect it before sharing. The review Word file can contain sensitive details.
+Follow the audited skill’s voice and matching country and document guides. Map each answer to the exact question, then link its factual claims to sources. Preserve the applicant's own intentions. If rules permit editing, use the sample-led editing pass and read the draft back against the originals and compare all documents. Save requested changes separately for revisions. If a client wants a preview, prepare a short redacted excerpt separately and inspect it before sharing. The review Word file can contain sensitive details.
 
 ## 5. Fill case.json and run checks
 

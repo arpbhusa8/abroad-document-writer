@@ -2,9 +2,9 @@
 
 [Detailed scenario GIF](scenarios.gif) · [Static skill maps](scenarios.html) · [Client filing and Turnitin](filing.md)
 
-[View the Blueprint diagram](workflow.html) or [watch the walkthrough](workflow.gif).
+[View the Blueprint diagram](workflow.html).
 
-Ask in plain language. Codex reads [sop-router](../.agents/skills/sop-router/SKILL.md), chooses the destination and deliverables, then loads the relevant subskills. The local selector uses the structured order in case.json. It does not infer instructions from a letterhead, an old SOP or a competitor university in a comparison. If the student changes destination, start a separate application.
+Ask in plain language. Codex reads [sop-router](../.agents/skills/sop-router/SKILL.md), chooses the destination and deliverables, then applies study-abroad-writer and its relevant reference guides. The local selector uses the structured order in case.json. It does not infer instructions from a letterhead, an old SOP or a competitor university in a comparison. If the student changes destination, start a separate application.
 
 ## Examples
 
@@ -21,10 +21,10 @@ Ask in plain language. Codex reads [sop-router](../.agents/skills/sop-router/SKI
 
 ## How routing works
 
-1. Select the primary kind and use `--also` only for additional requested outputs. For a country SOP choose `sop` and AU, NZ, CA, UK, US, DE or KR. Unknown destinations invoke a fresh official-source review. Blank destinations wait at intake. The government `gs` kind defaults to Australia. `ucas` defaults to the UK. Use `form` for a provider questionnaire, including one labelled GS.
+1. Select the primary kind and use `--also` only for additional requested outputs. For a country SOP choose `sop` and AU, NZ, CA, UK, US, DE, KR or JP. Unknown destinations invoke a fresh official-source review. Blank destinations wait at intake. The government `gs` kind defaults to Australia. `ucas` defaults to the UK. Use `form` for a provider questionnaire, including one labelled GS.
 2. Other kinds are `partner`, `cover`, `motivation`, `proposal`, `research` (research statement), `interview`, `ambassador`, `relationship` (Word storyboard), `plan` (short answer), `funding`, `refusal`, `evidence` (standalone claim index) and `outline` (assignment planning only). For supporting links alongside other work use the evidence flag. The exporter groups cited public sources automatically.
-3. Add case facts as flags. `onshore` is for Australian history. `pathway` checks multiple stages. `gap`, `revision`, `refusal`, `research`, `funding`, `partner` and `evidence` add specialist work without requesting another output. Use them only when relevant. For a revised order update the existing flags and rerun intake. Preserve previous versions.
-4. Run `uv run desk.py read NP101` after adding authorised records, then `uv run desk.py route NP101`. Codex applies the selected instructions in working/skills.md. Check the reader’s current rules before editing. Preserve the student's own text where required. The subskills are local to this workspace. Only the router is intended for implicit selection.
+3. Add case facts as flags. `onshore` is for Australian history. `pathway` checks multiple stages. `gap`, `revision`, `refusal`, `research`, `funding`, `partner` and `evidence` add targeted checks without requesting another output. Use them only when relevant. For a revised order update the existing flags and rerun intake. Preserve previous versions.
+4. Run `uv run desk.py read NP101` after adding authorised records, then `uv run desk.py route NP101`. Codex follows the default skill and reference paths listed in working/skills.md. Check the reader’s current rules before editing. Preserve the student's own text where required. The router supports intake and the default skill owns writing.
 5. Use [the review process](workflow.md) before release. The tool checks structured data and limits. Codex and the reviewer still compare the actual prose and verify the evidence. No skill gives legal advice or grants approval.
 
 ## Shared facts
@@ -45,46 +45,10 @@ For different documents in the same case, use one checked source per fact. Inclu
 
 This fragment shows the additional fields only. If a different cited source says another campus, the same key with conflicting values blocks review. A claim missing from the map still needs manual comparison. Keep each author's individual intentions separate.
 
-## Skill directory
+## Default skill and references
 
-- [sop-ambassador](../.agents/skills/sop-ambassador/SKILL.md) · Prepare a university ambassador or student contribution response.
-- [sop-answers-link](../.agents/skills/sop-answers-link/SKILL.md) · Check related GS, provider forms, evidence and narrative statements.
-- [sop-assignment-scope](../.agents/skills/sop-assignment-scope/SKILL.md) · Interpret an assignment brief separately from admissions and visa work.
-- [sop-au-gs](../.agents/skills/sop-au-gs/SKILL.md) · Handle Australian Home Affairs Genuine Student answers, including conditional study history.
-- [sop-au-history](../.agents/skills/sop-au-history/SKILL.md) · Reconcile an onshore Australian history and the additional GS prompt when required.
-- [sop-au-provider](../.agents/skills/sop-au-provider/SKILL.md) · Interpret Australian provider-specific GS, funding and course questionnaires.
-- [sop-au-sop](../.agents/skills/sop-au-sop/SKILL.md) · Prepare a requested long Australian SOP or admission statement separately from visa GS answers.
-- [sop-bundle-check](../.agents/skills/sop-bundle-check/SKILL.md) · Coordinate multiple documents for one application and verify shared claims.
-- [sop-ca-sop](../.agents/skills/sop-ca-sop/SKILL.md) · Draft or review a Canadian letter of explanation, study plan or Canadian admission SOP.
-- [sop-cover-letter](../.agents/skills/sop-cover-letter/SKILL.md) · Build a concise cover letter from an application and actual enclosures.
-- [sop-cover-link](../.agents/skills/sop-cover-link/SKILL.md) · Reconcile a cover letter, full study plan and actual enclosures.
-- [sop-de-sop](../.agents/skills/sop-de-sop/SKILL.md) · Develop a German motivation letter or programme-specific SOP.
-- [sop-evidence](../.agents/skills/sop-evidence/SKILL.md) · Map every relevant answer to its evidence and assemble deduplicated public links.
-- [sop-family-link](../.agents/skills/sop-family-link/SKILL.md) · Check a student, dependent and relationship materials as a single family application.
-- [sop-funding-plan](../.agents/skills/sop-funding-plan/SKILL.md) · Reconcile sponsor income, loans, payments and study costs.
-- [sop-intake](../.agents/skills/sop-intake/SKILL.md) · Collect the minimum records for one named application and resolve missing or contradictory facts.
-- [sop-interview](../.agents/skills/sop-interview/SKILL.md) · Prepare discussion prompts and feedback for a student interview.
-- [sop-kr-sop](../.agents/skills/sop-kr-sop/SKILL.md) · Prepare a South Korean study plan or SOP using the actual admission or visa instructions.
-- [sop-motivation](../.agents/skills/sop-motivation/SKILL.md) · Develop a motivation letter for a programme, funded position or PhD.
-- [sop-nz-form](../.agents/skills/sop-nz-form/SKILL.md) · Prepare a New Zealand question-based study or funding form.
-- [sop-nz-sop](../.agents/skills/sop-nz-sop/SKILL.md) · Prepare a New Zealand SOP or study plan for the specified provider or visa reader.
-- [sop-other-sop](../.agents/skills/sop-other-sop/SKILL.md) · Research a destination without a dedicated country SOP skill.
-- [sop-partner](../.agents/skills/sop-partner/SKILL.md) · Write or review the requested spouse or dependent statement from the correct perspective.
-- [sop-pathway](../.agents/skills/sop-pathway/SKILL.md) · Verify packaged programmes, staged offers and transfer conditions.
-- [sop-prior-decision](../.agents/skills/sop-prior-decision/SKILL.md) · Review previous visa decisions and supporting records with an authorised reviewer.
-- [sop-provider-form](../.agents/skills/sop-provider-form/SKILL.md) · Map a custom questionnaire to its exact prompts, limits and evidence.
-- [sop-relationship-story](../.agents/skills/sop-relationship-story/SKILL.md) · Organise a relationship timeline or consented photo story for a couple.
-- [sop-research-fit](../.agents/skills/sop-research-fit/SKILL.md) · Connect a research degree to the applicant’s academic preparation.
-- [sop-research-link](../.agents/skills/sop-research-link/SKILL.md) · Reconcile proposal, research statement, motivation letter and MRes SOP.
-- [sop-research-proposal](../.agents/skills/sop-research-proposal/SKILL.md) · Support a research proposal under the institution’s own requirements.
-- [sop-research-statement](../.agents/skills/sop-research-statement/SKILL.md) · Prepare a focused account of past research and proposed direction.
-- [sop-review](../.agents/skills/sop-review/SKILL.md) · Verify the whole case and prepare a controlled Word review pack.
-- [sop-revision](../.agents/skills/sop-revision/SKILL.md) · Revise an existing statement in response to an offer change or reviewer notes.
-- [sop-router](../.agents/skills/sop-router/SKILL.md) · Route any Nepal student writing request, including GS, SOP, revisions, research, partner documents and evidence packs.
-- [sop-short-plan](../.agents/skills/sop-short-plan/SKILL.md) · Produce a constrained career plan or short supplementary response.
-- [sop-source-research](../.agents/skills/sop-source-research/SKILL.md) · Research current public facts with Firecrawl while keeping private evidence out of searches.
-- [sop-study-gap](../.agents/skills/sop-study-gap/SKILL.md) · Explain gaps, overlaps and changes of field from original records.
-- [sop-uk-sop](../.agents/skills/sop-uk-sop/SKILL.md) · Handle direct UK university SOPs, taught courses and research degrees.
-- [sop-uk-ucas](../.agents/skills/sop-uk-ucas/SKILL.md) · Coach a student on a UCAS undergraduate personal statement using the current three-question format.
-- [sop-us-sop](../.agents/skills/sop-us-sop/SKILL.md) · Support a US undergraduate essay or graduate SOP under its actual admissions prompt.
-- [sop-voice](../.agents/skills/sop-voice/SKILL.md) · Use Humanizer on permitted student writing with a strict fact-preservation pass.
+- [study-abroad-writer](../.agents/skills/study-abroad-writer/SKILL.md) — audited default writing, research, evidence, voice, comparison and delivery instructions.
+- [sop-router](../.agents/skills/sop-router/SKILL.md) — compatibility entry point for structured case handling.
+- [sop-assignment-scope](../.agents/skills/sop-assignment-scope/SKILL.md) — separate planning for coursework only.
+
+The route checklist retains the existing document kinds and flags. Its task labels are internal checks, not standalone writing skills. The default skill's country and document references control the prose and format. 

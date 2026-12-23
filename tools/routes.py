@@ -19,6 +19,7 @@ COUNTRIES = {
     "us": ("United States", "usa", "United States of America"),
     "de": ("Germany", "deu"),
     "kr": ("South Korea", "Korea", "Republic of Korea", "kor"),
+    "jp": ("Japan", "jpn"),
 }
 
 
@@ -151,18 +152,48 @@ def resolve(c):
 
 def plan(folder, c, full=False):
     names = resolve(c)
-    body = [
-        "# Skills for this case",
-        "Apply these instructions in order within Guide/workflow.md. No approvals are inferred.",
-    ]
-    for i, name in enumerate(names, 1):
-        text = (SKILLS / ("sop-" + name) / "SKILL.md").read_text()
-        body.append(f"## {i}. sop-{name}\n\n" + text.split("---", 2)[2].strip())
+    if names == ["assignment-scope"]:
+        skill = SKILLS / "sop-assignment-scope" / "SKILL.md"
+        body = ["# Assignment planning", skill.read_text()]
+    else:
+        skill = SKILLS / "study-abroad-writer" / "SKILL.md"
+        refs = skill.parent / "references"
+        code = country(c["destination"])
+        countries = dict(au="australia", nz="new-zealand", ca="canada",
+                         uk="united-kingdom", us="united-states", de="germany",
+                         kr="south-korea", jp="japan", other="other")
+        documents = {d["kind"] for d in c["documents"]}
+        flags = set(c.get("flags", []))
+        guides = []
+        if c["destination"].strip():
+            guides.append("countries/" + countries[code] + ".md")
+        if documents & {"gs", "sop", "form", "ucas", "interview", "ambassador", "plan"}:
+            guides.append("documents/sop.md")
+        if documents & {"motivation", "proposal", "research"} or "research" in flags:
+            guides.append("documents/research-scholarship.md")
+        if documents & {"cover", "refusal"} or flags & {"refusal", "onshore", "gap", "pathway"}:
+            guides.append("documents/visa-explanations.md")
+        if documents & {"partner", "relationship", "funding", "evidence"} or flags & {"funding", "partner", "evidence"}:
+            guides.append("documents/partner-evidence.md")
+        body = [
+            "# Case plan — study-abroad-writer",
+            f"Read the default skill at `{skill}` and follow its five tasks. "
+            "The checklist below identifies work within that skill; it does not name separate skills. "
+            "Follow Guide/workflow.md for case handling. No approvals are inferred.",
+            "## Relevant references",
+            *[f"- `{refs / name}`" for name in ["corpus-directions.md", "routing.md", "voice.md", "evidence.md", "case-record.md", *guides, "comparison.md", "delivery.md"]],
+            "## Case checklist",
+            *[f"- {name.replace('-', ' ')}" for name in names],
+        ]
+        if "ucas" in documents:
+            body.append("For UCAS, give feedback on the student's original three answers; keep coaching outside the submission.")
+        if not c["destination"].strip():
+            body.append("Confirm the destination and recipient before drafting.")
     work = folder / "working"
     work.mkdir(exist_ok=True)
     content = "\n\n".join(body) + "\n"
     (work / "skills.md").write_text(content)
-    print(content if full else "Skills in working/skills.md: " + " → ".join(names))
+    print(content if full else "Case plan in working/skills.md: " + " → ".join(names))
     return names
 
 

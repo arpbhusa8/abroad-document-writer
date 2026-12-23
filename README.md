@@ -1,8 +1,8 @@
 # Abroad Document Writer
 
-A Codex plugin for student applications from Nepal. It selects country and document skills, checks linked statements and prepares Word review packs.
+A Codex plugin for student applications from Nepal. It uses the audited study-abroad-writer skill and selects country and document references, checks linked statements and prepares Word review packs.
 
-## Install all 47 skills together
+## Install the plugin
 
 Clone the repository using the GitHub Code button or GitHub CLI. Private repositories require read access. From the root of the clone, run these commands in a terminal.
 
@@ -11,7 +11,7 @@ codex plugin marketplace add "$PWD"
 codex plugin add abroad-document-writer@abroad-document-writer
 ```
 
-Start a new Codex session in a private work folder and invoke `$sop-router`. For example, “Start NP101 for Sample Student, a UK MRes statement and research proposal.” The plugin includes the router, 40 specialist skills and [six supporting skills](THIRD_PARTY.md). Installing the router file alone omits its dependencies. You can also open the full checkout as a Codex workspace without a separate plugin installation.
+Start a new Codex session in a private work folder and invoke `$study-abroad-writer`. For example, “Start NP101 for Sample Student, a UK MRes statement and research proposal.” The plugin includes [study-abroad-writer](.agents/skills/study-abroad-writer/SKILL.md) as the default, a compatibility router for structured case handling, separate assignment planning and [supporting tools](THIRD_PARTY.md). Its 19 category workflows share the audited writing style, evidence checks and official-reference guides. The old conflicting SOP writing skills have been removed. You can also open the full checkout as a Codex workspace without a separate plugin installation.
 
 Install [uv](https://docs.astral.sh/uv/) for document processing. The first desk command resolves Python packages. English OCR uses Tesseract. Public web research needs the Firecrawl CLI and your own account where required. Check `firecrawl --status` before research. Keep credentials and student records out of Git. Diagram Design and i-have-adhd are available on demand.
 
@@ -23,7 +23,7 @@ Use a separate work folder for cases when running the installed plugin. Keep the
 
 **Start with the [student questionnaire](Guide/Student%20questionnaire.docx).** For staff, use the [document checklist and Romanised Nepali message](Guide/intake.md). The private source archive and student records are excluded from this repository.
 
-[Workflow diagram](Guide/workflow.html) · [Animated walkthrough](Guide/workflow.gif) · [Skill catalogue](Guide/skills.md)
+[Workflow diagram](Guide/workflow.html) · [Skill catalogue](Guide/skills.md)
 
 ## Start a real case
 
@@ -55,7 +55,7 @@ The length audit uses 25 comparable four-question drafts, joins paragraphs, coun
 
 - [Sections 1 to 31](Guide/early-sections.md) cover client handling, source requests, partner statements, Korea, the UK, the US, Canada, New Zealand and Germany.
 - [Sections 32 to 99](Guide/later-sections.md) cover GS variations, evidence packs, long statements, repeat material and paragraph-level checks.
-- [Writing guide](Guide/voice.md) explains which parts of the house style to preserve, with an anonymised edit. [Official guidance](Guide/rules.md) distinguishes visa answers from admissions writing and covers authorship and paid assistance.
+- [Audited writing guide](.agents/skills/study-abroad-writer/references/voice.md) explains which parts of the house style to preserve, with an anonymised edit. [Official guidance](Guide/rules.md) distinguishes visa answers from admissions writing and covers authorship and paid assistance.
 - [Example GS](Example/1-gs.docx), [short SOP](Example/2-sop.docx), [supporting links](Example/Supporting%20links.docx) and [private checks](Example/QA.txt) use one fictional student. The course is real. The example illustrates file structure and voice. Its short answers are not an assessment of visa sufficiency.
 
 ## What still needs a person

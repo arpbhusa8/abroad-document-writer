@@ -94,34 +94,17 @@ class Routes(unittest.TestCase):
         self.assertTrue(review_rules(c))
 
     def test_every_skill(self):
-        seen = {"router"}
-        with (
-            tempfile.TemporaryDirectory() as temp,
-            contextlib.redirect_stdout(io.StringIO()),
-        ):
-            for k in KINDS:
-                for code in (
-                    ["uk"]
-                    if k == "ucas"
-                    else ["au"]
-                    if k == "gs"
-                    else ["au", "ca", "de", "kr", "nz", "us", "uk", "other"]
-                ):
-                    seen.update(plan(Path(temp), case(code, k)))
-            seen.update(
-                plan(
-                    Path(temp),
-                    case(
-                        "au", "gs", "sop", "cover", "proposal", "partner", flags=FLAGS
-                    ),
-                )
-            )
-            self.assertEqual(
-                {"sop-" + k for k in seen},
-                {p.parent.name for p in SKILLS.glob("sop-*/SKILL.md")},
-            )
-            for k in seen:
-                self.assertIn(
-                    "name: sop-" + k + "\n",
-                    (SKILLS / ("sop-" + k) / "SKILL.md").read_text(),
-                )
+        with tempfile.TemporaryDirectory() as temp, contextlib.redirect_stdout(io.StringIO()):
+            folder = Path(temp)
+            for kind in KINDS:
+                for code in (["uk"] if kind == "ucas" else ["au"] if kind == "gs" else ["au", "ca", "de", "kr", "nz", "us", "uk", "jp", "other"]):
+                    plan(folder, case(code, kind))
+                    text = (folder / "working/skills.md").read_text()
+                    self.assertIn("sop-assignment-scope" if kind == "outline" else "study-abroad-writer", text)
+                    for path in text.split("`")[1::2]:
+                        self.assertTrue(Path(path).exists(), path)
+            plan(folder, case("au", "gs", "sop", "cover", "proposal", "partner", flags=FLAGS))
+            text = (folder / "working/skills.md").read_text()
+            self.assertIn("documents/research-scholarship.md", text)
+            self.assertIn("documents/partner-evidence.md", text)
+            self.assertEqual({"sop-router", "sop-assignment-scope"}, {p.parent.name for p in SKILLS.glob("sop-*/SKILL.md")})

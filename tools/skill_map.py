@@ -136,7 +136,7 @@ def panels():
                 flags=flags.split(),
             )
         )
-        groups = [["sop-router"], [], [], []]
+        groups = [["study-abroad-writer"], [], [], []]
         stage = 0
         for name in names:
             if name == "source-research":
@@ -145,11 +145,11 @@ def panels():
                 stage = 2
             if name in ("review", "evidence"):
                 stage = 3
-            groups[stage].append("sop-" + name)
+            groups[stage].append(name.replace("-", " "))
         if not groups[2]:
             groups[2] = ["Student original", "Feedback only"]
         if "voice" in names:
-            groups[2].insert(1, "+ Humanizer")
+            groups[2].insert(1, "Sample-led edit")
         groups[3].append("Prepare Word draft")
         assert max(map(len, groups)) <= 6
         yield panel(
@@ -206,7 +206,7 @@ text{fill:#1a2744;font:600 18px Geist,system-ui,sans-serif;white-space:pre}
 .title{font-size:40px}.mono,.skill{font:500 14px 'Geist Mono',Menlo,monospace;fill:#3d4f72}.mono{letter-spacing:2px;fill:#1b4f9c}.body{font-weight:400}.panel{stroke:#3d4f72;fill:#f4f7fb;stroke-width:1.5}
 .live .panel{stroke:#1b4f9c;fill:#1b4f9c}.live text{fill:white}
 @media print{svg{min-width:0}section{overflow:visible;break-after:page}}
-</style></head><body><main><h1>Skill routes by application</h1>"""
+</style></head><body><main><h1>Case checklists by application</h1>"""
     + "".join("<section>" + s + "</section>" for s in panels())
     + "</main></body></html>"
 )
